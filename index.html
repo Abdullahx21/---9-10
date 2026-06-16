@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل المراجعة الشامل | CYBS3307 - الفصلان 9 و 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef3f9;
+    --surface:#ffffff;
+    --ink:#1b2a41;
+    --muted:#5b7083;
+    --line:#dde6f0;
+
+    --accent:#1f6feb;
+    --accent-ink:#0b3f8c;
+
+    --en-bg:#eaf2ff;
+    --en-line:#2f6fed;
+    --ar-bg:#eafbf1;
+    --ar-line:#16a35e;
+    --exp-bg:#fff6e5;
+    --exp-line:#e08e0b;
+    --q-bg:#f4eeff;
+    --q-line:#7c5cfc;
+
+    --good:#16a35e;
+    --bad:#e23d3d;
+
+    --font-ar:'Tajawal',"Segoe UI",Tahoma,Arial,sans-serif;
+    --font-en:'Inter',"Segoe UI",Tahoma,Arial,sans-serif;
+    --font-mono:'JetBrains Mono',Consolas,"Courier New",monospace;
+
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-ar);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.85;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;}
+
+  /* ===================== TOP BAR ===================== */
+  .topbar{
+    position:sticky; top:0; z-index:100;
+    background:linear-gradient(135deg,#15294b,#1f3a63 55%,#1f6feb);
+    color:#fff;
+    padding:10px 18px;
+    box-shadow:0 4px 14px rgba(15,30,60,.18);
+  }
+  .topbar-inner{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .topbar-title{
+    font-weight:800;font-size:1.05rem;white-space:nowrap;
+    display:flex;align-items:center;gap:8px;
+  }
+  .topbar-title .badge-code{
+    font-family:var(--font-mono);font-size:.78rem;
+    background:rgba(255,255,255,.16);padding:3px 8px;border-radius:6px;
+    letter-spacing:.5px;
+  }
+  .topbar-nav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto;}
+  .topbar-nav a, .topbar-btn{
+    color:#fff;text-decoration:none;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.18);
+    padding:7px 12px;border-radius:9px;
+    font-size:.86rem;font-weight:700;cursor:pointer;
+    transition:.15s;
+    white-space:nowrap;
+  }
+  .topbar-nav a:hover,.topbar-btn:hover{background:rgba(255,255,255,.25);}
+  .search-wrap{flex:1 1 220px;min-width:160px;}
+  #searchBox{
+    width:100%;padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.12);color:#fff;font-family:var(--font-ar);font-size:.9rem;
+  }
+  #searchBox::placeholder{color:rgba(255,255,255,.75);}
+  #searchBox:focus{outline:2px solid #fff;background:rgba(255,255,255,.2);}
+
+  /* ===================== LAYOUT ===================== */
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 16px 70px;}
+  .section-title{
+    font-size:1.6rem;font-weight:800;color:var(--accent-ink);
+    margin:38px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent);
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-title .en{
+    font-family:var(--font-en);font-weight:700;color:var(--muted);font-size:1rem;
+    direction:ltr;
+  }
+  .subhead{color:var(--muted);font-size:.98rem;margin:-6px 0 18px;}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    background:var(--surface);border-radius:var(--radius);
+    padding:24px;margin-top:18px;
+    border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(15,30,60,.05);
+  }
+  .hero h1{
+    margin:0 0 6px;font-size:1.6rem;font-weight:800;color:var(--accent-ink);
+  }
+  .hero h1 .en-sub{
+    display:block;font-family:var(--font-en);font-size:.95rem;font-weight:600;
+    color:var(--muted);direction:ltr;text-align:right;margin-top:4px;
+  }
+  .hero p{margin:10px 0;}
+  .exam-box{
+    background:#fff3f3;border:1px solid #ffd2d2;border-inline-start:5px solid var(--bad);
+    border-radius:10px;padding:14px 16px;margin:14px 0;
+  }
+  .exam-box b{color:#a01f1f;}
+  .time-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;margin:16px 0;
+  }
+  .time-card{
+    background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;
+  }
+  .time-card .t-h{font-weight:800;color:var(--accent-ink);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+  .time-card .t-min{font-size:1.5rem;font-weight:800;color:var(--accent);}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px;
+  }
+  .legend-item{
+    display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;
+    background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  }
+  .dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none;}
+  .dot.en{background:var(--en-line);} .dot.ar{background:var(--ar-line);}
+  .dot.exp{background:var(--exp-line);} .dot.q{background:var(--q-line);}
+
+  .howto{
+    background:var(--bg);border:1px dashed var(--line);border-radius:10px;
+    padding:14px 16px;margin-top:14px;font-size:.95rem;
+  }
+  .howto b{color:var(--accent-ink);}
+
+  /* ===================== TOOLBAR (per chapter) ===================== */
+  .ch-toolbar{
+    display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px;flex-wrap:wrap;
+  }
+  .ch-toolbar button{
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    padding:6px 12px;font-family:var(--font-ar);font-weight:700;font-size:.85rem;
+    cursor:pointer;color:var(--accent-ink);
+  }
+  .ch-toolbar button:hover{background:var(--en-bg);}
+
+  /* ===================== TOPIC CARDS ===================== */
+  details.topic-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:14px;overflow:hidden;
+    box-shadow:0 1px 4px rgba(15,30,60,.04);
+  }
+  details.topic-card[open]{box-shadow:0 4px 16px rgba(15,30,60,.08);}
+  details.topic-card>summary{
+    list-style:none;cursor:pointer;
+    padding:14px 16px;display:flex;align-items:center;gap:12px;
+    font-weight:800;color:var(--accent-ink);
+    background:linear-gradient(180deg,#fff,#f7faff);
+  }
+  details.topic-card>summary::-webkit-details-marker{display:none;}
+  details.topic-card>summary::marker{content:'';}
+  .t-num{
+    flex:none;width:34px;height:34px;border-radius:50%;
+    background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:.95rem;
+  }
+  .t-title{flex:1;display:flex;flex-direction:column;gap:2px;}
+  .t-title .en{font-family:var(--font-en);direction:ltr;text-align:right;font-size:.97rem;color:var(--ink);}
+  .t-title .ar{font-size:1.03rem;color:var(--accent-ink);}
+  .chev{flex:none;transition:transform .2s;color:var(--muted);font-size:1.1rem;}
+  details[open] .chev{transform:rotate(90deg);}
+
+  .topic-body{padding:4px 16px 18px;}
+
+  .seg{
+    border-radius:10px;padding:12px 14px;margin:10px 0;
+    border-inline-start:5px solid transparent;
+  }
+  .seg-label{font-weight:800;font-size:.86rem;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .seg-content ul, .seg-content ol{margin:6px 0;padding-inline-start:24px;}
+  .seg-content li{margin:4px 0;}
+  .seg-content p{margin:6px 0;}
+
+  .seg-en{background:var(--en-bg);border-inline-start-color:var(--en-line);}
+  .seg-en .seg-label{color:var(--en-line);}
+  .seg-en .seg-content{font-family:var(--font-en);direction:ltr;text-align:left;color:#16315c;}
+
+  .seg-ar{background:var(--ar-bg);border-inline-start-color:var(--ar-line);}
+  .seg-ar .seg-label{color:#0e7a47;}
+
+  .seg-exp{background:var(--exp-bg);border-inline-start-color:var(--exp-line);}
+  .seg-exp .seg-label{color:#a3650b;}
+  .seg-exp .en-term{font-family:var(--font-en);direction:ltr;unicode-bidi:embed;font-weight:700;color:#a3650b;}
+
+  .seg-q{background:var(--q-bg);border-inline-start-color:var(--q-line);}
+  .seg-q .seg-label{color:#5b3fc4;}
+
+  pre.sql{
+    background:#0f1b2d;color:#cfe6ff;border-radius:8px;padding:10px 12px;
+    overflow-x:auto;direction:ltr;text-align:left;font-family:var(--font-mono);
+    font-size:.85rem;margin:8px 0;line-height:1.6;
+  }
+  code.inline-sql{
+    font-family:var(--font-mono);background:#e7eefc;color:#0b3f8c;padding:1px 6px;
+    border-radius:5px;font-size:.85em;direction:ltr;unicode-bidi:embed;
+  }
+
+  /* ===================== QUESTIONS ===================== */
+  .question{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin:10px 0;
+  }
+  .q-text{font-weight:700;margin-bottom:10px;}
+  .q-text .qtype{
+    display:inline-block;font-size:.72rem;font-weight:800;
+    background:var(--q-line);color:#fff;border-radius:6px;padding:2px 8px;margin-inline-end:8px;
+    vertical-align:middle;
+  }
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .opt-btn{
+    text-align:right;padding:9px 12px;border-radius:8px;border:1.5px solid var(--line);
+    background:#fbfcff;cursor:pointer;font-family:var(--font-ar);font-size:.95rem;
+    transition:.12s;color:var(--ink);
+  }
+  .opt-btn:hover:not(:disabled){border-color:var(--accent);background:var(--en-bg);}
+  .opt-btn:disabled{cursor:default;}
+  .opt-btn.correct{background:#e8fbf0;border-color:var(--good);color:#0e7a47;font-weight:800;}
+  .opt-btn.incorrect{background:#fdecec;border-color:var(--bad);color:#a01f1f;font-weight:800;}
+  .opt-btn.correct::after{content:" ✓";}
+  .opt-btn.incorrect::after{content:" ✗";}
+
+  .explain-reveal{
+    margin-top:10px;padding:10px 12px;border-radius:8px;background:#f7faff;
+    border:1px dashed var(--accent);font-size:.93rem;display:none;
+  }
+  .explain-reveal b{color:var(--accent-ink);}
+
+  details.answer-toggle{margin-top:6px;}
+  details.answer-toggle>summary{
+    cursor:pointer;font-weight:800;color:var(--q-line);
+    background:#fbfaff;border:1px solid var(--q-line);border-radius:8px;
+    padding:8px 12px;list-style:none;display:flex;align-items:center;gap:6px;
+  }
+  details.answer-toggle>summary::-webkit-details-marker{display:none;}
+  details.answer-toggle .model-answer{
+    margin-top:8px;padding:12px 14px;background:#fbfaff;border-radius:8px;
+    border:1px dashed var(--q-line);font-size:.95rem;
+  }
+  details.answer-toggle .model-answer .en-term{font-family:var(--font-en);direction:ltr;unicode-bidi:embed;font-weight:700;}
+
+  /* ===================== CHEAT SHEET ===================== */
+  .cheat-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(15,30,60,.04);
+  }
+  .cheat-card h3{margin:0 0 10px;color:var(--accent-ink);font-size:1.15rem;
+    display:flex;align-items:center;gap:8px;}
+  .cheat-card h3 .en{font-family:var(--font-en);direction:ltr;color:var(--muted);font-size:.85rem;font-weight:600;}
+  table.cheat{width:100%;border-collapse:collapse;font-size:.92rem;}
+  table.cheat th, table.cheat td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top;}
+  table.cheat th{background:var(--en-bg);color:var(--accent-ink);font-weight:800;}
+  table.cheat td.en, table.cheat th.en{direction:ltr;text-align:left;font-family:var(--font-en);}
+  table.cheat tr:nth-child(even) td{background:#fbfcff;}
+
+  .glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;}
+  .gloss-item{
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+  }
+  .gloss-item .term-en{font-family:var(--font-en);font-weight:800;direction:ltr;color:var(--accent-ink);display:block;}
+  .gloss-item .term-ar{font-weight:800;color:#0e7a47;display:block;margin:2px 0;}
+  .gloss-item .term-def{font-size:.88rem;color:var(--muted);}
+
+  .match-table{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .match-table th{background:var(--q-bg);color:#5b3fc4;padding:8px;border:1px solid var(--line);}
+  .match-table td{padding:8px;border:1px solid var(--line);}
+  .match-table .col-en{direction:ltr;text-align:left;font-family:var(--font-en);}
+
+  /* ===================== FOOTER / EXTRAS ===================== */
+  .footer-box{
+    background:linear-gradient(135deg,#15294b,#1f3a63);color:#fff;border-radius:var(--radius);
+    padding:22px;text-align:center;margin-top:30px;
+  }
+  .footer-box h3{margin:0 0 8px;font-size:1.3rem;}
+  .footer-box p{margin:6px 0;color:#dbe7ff;}
+
+  #backTop{
+    position:fixed;bottom:18px;left:18px;z-index:90;
+    background:var(--accent);color:#fff;border:none;border-radius:50%;
+    width:46px;height:46px;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);
+    display:none;
+  }
+
+  /* ===================== RESPONSIVE / PRINT ===================== */
+  @media (max-width:640px){
+    body{font-size:15.5px;}
+    .topbar-title{font-size:.95rem;}
+    .section-title{font-size:1.3rem;}
+    .hero{padding:16px;}
+  }
+  @media print{
+    .topbar, #backTop, .ch-toolbar, .search-wrap{display:none!important;}
+    details.topic-card, details.answer-toggle{open:true;}
+    details{open:true;}
+    .opt-btn{display:none;}
+    .explain-reveal, details.answer-toggle .model-answer{display:block!important;}
+    details.answer-toggle>summary{display:none;}
+  }
+  .hl{background:#fff3b0;padding:0 3px;border-radius:3px;}
+  .small-note{font-size:.85rem;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-title">🛡️ <span class="badge-code">CYBS3307</span> دليل المراجعة</div>
+    <div class="search-wrap"><input id="searchBox" type="text" placeholder="🔎 بحث في كل المحتوى... (English or عربي)" oninput="filterTopics()"></div>
+    <div class="topbar-nav">
+      <a href="#cheatsheet">📌 المرجع السريع</a>
+      <a href="#ch9">الفصل 9</a>
+      <a href="#ch10">الفصل 10</a>
+      <button class="topbar-btn" onclick="toggleAll(true)">فتح الكل</button>
+      <button class="topbar-btn" onclick="toggleAll(false)">إغلاق الكل</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ HERO / INTRO ============ -->
+  <div class="hero">
+    <h1>📚 دليل المراجعة الشامل - الفصل 9 و الفصل 10
+      <span class="en-sub">Comprehensive Bilingual Review Guide – Chapters 9 &amp; 10 (Database Security)</span>
+    </h1>
+    <p>أهلاً بك 👋 هذا الدليل يغطي <b>كل فكرة وكل تفصيلة</b> في الفصلين التاسع والعاشر من مادة أمن قواعد البيانات، بصيغة: <b>النص الأصلي بالإنجليزي ⬅️ الترجمة العربية ⬅️ شرح مبسّط ⬅️ أسئلة تدريبية مع التعليل</b>.</p>
+
+    <div class="exam-box">
+      <b>📅 تذكير بالاختبار:</b> الاختبار النهائي يوم <b>الثلاثاء 16 يونيو 2026</b> الساعة <b>1:00 ظهراً</b>.
+      الفصول 1-4 (اختيار من متعدد + صح/خطأ) | الفصول 5-10 (أسئلة مقالية/إجابات قصيرة Essay/Short Answer).
+      <br>👉 الفصلان 9 و10 من ضمن أسئلة <b>Essay/Short Answer</b>، لذلك ركّز جداً على قسم "🟡 الشرح" و"🟣 الأسئلة التطبيقية" لأنها أقرب لصيغة الاختبار الفعلية.
+    </div>
+
+    <div class="time-grid">
+      <div class="time-card">
+        <div class="t-h">⚡ مراجعة سريعة (لو الوقت ضيق)</div>
+        <div class="t-min">~75-90 دقيقة</div>
+        <div class="small-note">قراءة "🟡 الشرح" + "📌 المرجع السريع" فقط لكل الفصلين، بدون الأسئلة.</div>
+      </div>
+      <div class="time-card">
+        <div class="t-h">⏱️ مراجعة متوسطة (مفضّلة)</div>
+        <div class="t-min">~2.5 - 3 ساعات</div>
+        <div class="small-note">النص + الترجمة + الشرح لكل فكرة، مع حل الأسئلة السريعة فقط (صح/خطأ - اختيارات).</div>
+      </div>
+      <div class="time-card">
+        <div class="t-h">🏆 مراجعة شاملة 100%</div>
+        <div class="t-min">~4.5 - 5 ساعات</div>
+        <div class="small-note">كل المحتوى + كل الأسئلة + الإجابات المقالية النموذجية. يفضّل تقسيمها: الفصل 9 في جلسة، والفصل 10 في جلسة أخرى.</div>
+      </div>
+    </div>
+
+    <p>📆 <b>بما أن الاختبار يوم الثلاثاء وأنت تقرأ هذا غالباً يوم السبت أو الأحد</b>، فأمامك بسهولة وقت كافٍ لإنهاء المراجعة الشاملة على جلستين أو ثلاث + مراجعة أخيرة سريعة صباح يوم الاختبار من "📌 المرجع السريع" بالأسفل. خذ نفساً عميقاً 🌿 — المحتوى منظم بالكامل، وما يفوتك شيء.</p>
+
+    <div class="legend">
+      <span class="legend-item"><span class="dot en"></span> النص الأصلي (English)</span>
+      <span class="legend-item"><span class="dot ar"></span> الترجمة (Arabic)</span>
+      <span class="legend-item"><span class="dot exp"></span> الشرح المبسّط</span>
+      <span class="legend-item"><span class="dot q"></span> أسئلة تدريبية + تعليل</span>
+    </div>
+
+    <div class="howto">
+      <b>طريقة الاستخدام:</b> كل فكرة (Topic) عبارة عن بطاقة قابلة للطي — اضغط على العنوان لفتحها/إغلاقها. استخدم زر "<b>فتح الكل</b>" أعلى الصفحة لعرض كل المحتوى دفعة واحدة (مفيد للطباعة 🖨️ أو الـ Ctrl+F). للأسئلة: اضغط على الإجابة لترى إذا كانت صحيحة ✅ أو خاطئة ❌ مع التعليل، وللأسئلة المقالية اضغط "إظهار الإجابة النموذجية".
+    </div>
+  </div>
+
+  <!-- ============ CHEAT SHEET ============ -->
+  <h2 class="section-title" id="cheatsheet">📌 المرجع السريع <span class="en">Quick Reference / Cheat Sheet</span></h2>
+  <p class="subhead">راجع هذا القسم أولاً وآخراً — يلخّص أهم الأرقام والمصطلحات والأوامر التي تتكرر في أسئلة الفصلين 9 و10.</p>
+
+  <div id="cheatsheet-content">
+
+    <div class="cheat-card" style="border:2px solid var(--accent);">
+      <h3>🎯 لو تتذكر شيء واحد فقط... <span class="en">If You Remember ONE Thing...</span></h3>
+      <table class="cheat">
+        <tr><th>الفكرة <span class="en" style="font-weight:600;">Concept</span></th><th>الجوهر <span class="en" style="font-weight:600;">Core Idea</span></th></tr>
+        <tr><td><b>Zero Trust Architecture</b><br>هيكلية الثقة الصفرية</td><td>"Never trust, always verify" — <span dir="rtl">"لا تثق أبداً، تحقق دائماً"</span> — كل طلب وصول يُتحقق منه دائماً.</td></tr>
+        <tr><td><b>Homomorphic Encryption</b><br>التشفير المتماثل الشكل</td><td>حساب/استعلام على البيانات <b>وهي مشفّرة</b> دون فك تشفيرها <span class="en">(compute without decrypting)</span>.</td></tr>
+        <tr><td><b>Blockchain</b><br>البلوكتشين</td><td>سجلات <b>غير قابلة للتغيير Immutable</b> + <b>لامركزية Decentralized</b> ⟶ أمن سجلات التدقيق.</td></tr>
+        <tr><td><b>SMPC</b><br>الحوسبة الآمنة متعددة الأطراف</td><td>عدة جهات تحسب نتيجة مشتركة <b>دون كشف بياناتها الخاصة</b> لبعضها.</td></tr>
+        <tr><td><b>Post-Quantum Cryptography</b><br>التشفير ما بعد الكمومي</td><td>خوارزميات (مثل Lattice-Based) تصمم لتقاوم كسر <b>الحواسيب الكمومية</b> للتشفير التقليدي.</td></tr>
+        <tr><td><b>GDPR ⟶ SQL</b></td><td>Right to Access ⟶ <code class="inline-sql">SELECT</code> | Right to Erasure ⟶ <code class="inline-sql">DELETE</code></td></tr>
+        <tr><td><b>CCPA ⟶ SQL</b></td><td>Do Not Sell / Opt-Out ⟶ <code class="inline-sql">UPDATE ... SET OptOut=TRUE</code></td></tr>
+        <tr><td><b>HIPAA ⟶ SQL</b></td><td>تشفير السجلات الصحية ⟶ <code class="inline-sql">AES_ENCRYPT()</code> + سجلات وصول (Access Logs)</td></tr>
+        <tr><td><b>الغرامات / Fines</b></td><td>GDPR: حتى <b>€20M أو 4%</b> | CCPA: حتى <b>$7,500</b>/مخالفة | HIPAA: <b>$100–$50,000</b>/مخالفة</td></tr>
+      </table>
+    </div>
+
+    <div class="cheat-card">
+      <h3>🏛️ مقارنة اللوائح الثلاث <span class="en">GDPR vs CCPA vs HIPAA</span></h3>
+      <div style="overflow-x:auto;">
+      <table class="cheat">
+        <tr>
+          <th>اللائحة <span class="en" style="font-weight:600;display:block;">Regulation</span></th>
+          <th>النطاق/المنطقة <span class="en" style="font-weight:600;display:block;">Scope/Region</span></th>
+          <th>التركيز الأساسي <span class="en" style="font-weight:600;display:block;">Main Focus</span></th>
+          <th>أمر SQL مرتبط <span class="en" style="font-weight:600;display:block;">Related SQL</span></th>
+          <th>العقوبة <span class="en" style="font-weight:600;display:block;">Penalty</span></th>
+        </tr>
+        <tr>
+          <td><b>GDPR</b><br>اللائحة العامة لحماية البيانات<br><span class="en" style="font-size:.8em;color:var(--muted);">General Data Protection Regulation</span></td>
+          <td>الاتحاد الأوروبي<br><span class="en">European Union (EU)</span></td>
+          <td>موافقة المستخدم <span class="en">(Consent)</span>، تقليل البيانات <span class="en">(Data Minimization)</span>، الإشعار بالاختراقات <span class="en">(Breach Notification)</span></td>
+          <td><code class="inline-sql">SELECT</code> (Access)<br><code class="inline-sql">DELETE</code> (Erasure)</td>
+          <td>حتى <b>€20 مليون</b> أو <b>4%</b> من الإيرادات السنوية العالمية (الأعلى)</td>
+        </tr>
+        <tr>
+          <td><b>CCPA</b><br>قانون خصوصية المستهلك بكاليفورنيا<br><span class="en" style="font-size:.8em;color:var(--muted);">California Consumer Privacy Act</span></td>
+          <td>كاليفورنيا، أمريكا<br><span class="en">California, USA</span></td>
+          <td>تحكّم المستهلك في بياناته الشخصية، حق "عدم البيع" <span class="en">(Do Not Sell / Opt-Out)</span></td>
+          <td><code class="inline-sql">UPDATE...SET OptOut=TRUE</code></td>
+          <td>حتى <b>$7,500</b> لكل مخالفة <span class="en">(per violation)</span></td>
+        </tr>
+        <tr>
+          <td><b>HIPAA</b><br>قانون التأمين الصحي الأمريكي<br><span class="en" style="font-size:.8em;color:var(--muted);">Health Insurance Portability and Accountability Act</span></td>
+          <td>أمريكا - الرعاية الصحية<br><span class="en">USA – Healthcare</span></td>
+          <td>تشفير السجلات الصحية الحساسة <span class="en">(Encryption)</span>، سجلات الوصول <span class="en">(Access Logs)</span></td>
+          <td><code class="inline-sql">AES_ENCRYPT(...)</code></td>
+          <td>من <b>$100</b> إلى <b>$50,000</b> لكل مخالفة</td>
+        </tr>
+      </table>
+      </div>
+      <p class="small-note">💡 <b>مثال حقيقي (Real-World Example):</b> تم تغريم متجر تجزئة عالمي <b>€18 مليون</b> بسبب عدم كفاية آليات موافقة المستخدم تحت GDPR.
+      <span style="display:block;direction:ltr;font-family:var(--font-en);">"A global retailer was fined €18 million for insufficient user consent mechanisms." (GDPR)</span></p>
+    </div>
+
+    <div class="cheat-card">
+      <h3>💻 أوامر SQL الأساسية للامتثال <span class="en">Key SQL Commands for Compliance</span></h3>
+      <div style="overflow-x:auto;">
+      <table class="cheat">
+        <tr><th>الغرض <span class="en" style="font-weight:600;display:block;">Purpose</span></th><th>أمر SQL <span class="en" style="font-weight:600;display:block;">SQL Command</span></th><th>مرتبط بـ <span class="en" style="font-weight:600;display:block;">Related To</span></th></tr>
+        <tr><td>الحق في الوصول <span class="en">(Right to Access)</span></td><td><code class="inline-sql">SELECT * FROM Users WHERE UserID = '12345';</code></td><td>GDPR</td></tr>
+        <tr><td>الحق في المحو <span class="en">(Right to Erasure)</span></td><td><code class="inline-sql">DELETE FROM Users WHERE UserID = '12345';</code></td><td>GDPR</td></tr>
+        <tr><td>إلغاء الاشتراك / عدم البيع <span class="en">(Opt-Out / Do Not Sell)</span></td><td><code class="inline-sql">UPDATE Users SET OptOut = TRUE WHERE UserID = '12345';</code></td><td>CCPA</td></tr>
+        <tr><td>إخفاء البيانات <span class="en">(Data Masking)</span></td><td><code class="inline-sql">UPDATE Users SET PhoneNumber = CONCAT(LEFT(PhoneNumber,3),'XXX-XXXX');</code></td><td>Data Anonymization</td></tr>
+        <tr><td>تشفير البيانات <span class="en">(Encryption)</span></td><td><code class="inline-sql">SELECT AES_ENCRYPT('PatientInfo','Key123') AS EncryptedData;</code></td><td>HIPAA</td></tr>
+        <tr><td>تفعيل سجل التدقيق <span class="en">(Enable Audit Log)</span></td><td><code class="inline-sql">SET GLOBAL general_log = 'ON';</code></td><td>Auditing &amp; Monitoring</td></tr>
+        <tr><td>الاستعلام عن سجل التدقيق <span class="en">(Query Audit Log)</span></td><td><code class="inline-sql">SELECT * FROM mysql.general_log WHERE User_Host LIKE '%admin%';</code></td><td>Auditing &amp; Monitoring</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <h3>📖 قاموس المصطلحات - الفصل 9 <span class="en">Glossary – Chapter 9</span></h3>
+      <div class="glossary-grid">
+        <div class="gloss-item"><span class="term-en">Anomaly Detection</span><span class="term-ar">اكتشاف الشذوذ</span><span class="term-def">تحديد الأنماط أو السلوكيات غير المعتادة (كاستعلامات SQL غريبة) التي قد تدل على هجوم.</span></div>
+        <div class="gloss-item"><span class="term-en">Blockchain</span><span class="term-ar">سلسلة الكتل / البلوكتشين</span><span class="term-def">سجل بيانات غير قابل للتغيير (Immutable) ولا مركزي (Decentralized)، يُستخدم لتأمين سجلات التدقيق.</span></div>
+        <div class="gloss-item"><span class="term-en">Homomorphic Encryption</span><span class="term-ar">التشفير المتماثل الشكل</span><span class="term-def">يسمح بإجراء عمليات حسابية على البيانات المشفّرة دون الحاجة لفك تشفيرها أولاً.</span></div>
+        <div class="gloss-item"><span class="term-en">Post-Quantum Cryptography</span><span class="term-ar">التشفير ما بعد الكمومي</span><span class="term-def">خوارزميات تشفير جديدة مصممة لتبقى آمنة حتى أمام الحواسيب الكمومية.</span></div>
+        <div class="gloss-item"><span class="term-en">Lattice-Based Cryptography</span><span class="term-ar">التشفير القائم على الشبكات</span><span class="term-def">أحد أهم أساليب التشفير "ما بعد الكمومي" المذكورة في الشابتر.</span></div>
+        <div class="gloss-item"><span class="term-en">Edge Computing</span><span class="term-ar">الحوسبة الطرفية / الحوسبة الحدّية</span><span class="term-def">معالجة وتأمين البيانات قريباً من مصدرها (الجهاز) بدل إرسالها كاملة للسحابة - مهم لـ IoT.</span></div>
+        <div class="gloss-item"><span class="term-en">Zero Trust Architecture (ZTA)</span><span class="term-ar">هيكلية الثقة الصفرية</span><span class="term-def">"لا تثق أبداً، تحقق دائماً" - يتم التحقق من هوية المستخدم والجهاز قبل كل وصول لقاعدة البيانات.</span></div>
+        <div class="gloss-item"><span class="term-en">Secure Multi-Party Computation (SMPC)</span><span class="term-ar">الحوسبة الآمنة متعددة الأطراف</span><span class="term-def">عدة جهات تحسب دالة مشتركة دون كشف مدخلاتها الخاصة لبعضها - مفيد للتحليلات التعاونية.</span></div>
+        <div class="gloss-item"><span class="term-en">Proactive vs Reactive Security</span><span class="term-ar">الأمن الاستباقي مقابل التفاعلي</span><span class="term-def">استباقي = منع الحوادث قبل وقوعها (مراقبة AI، Zero Trust). تفاعلي = الاستجابة بعد وقوعها (Incident Response، Disaster Recovery).</span></div>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <h3>📖 قاموس المصطلحات - الفصل 10 <span class="en">Glossary – Chapter 10</span></h3>
+      <div class="glossary-grid">
+        <div class="gloss-item"><span class="term-en">Right to Access</span><span class="term-ar">الحق في الوصول</span><span class="term-def">يحق للمستخدم أن يطلب نسخة من كل بياناته المخزّنة عنه (يُنفَّذ بـ SELECT).</span></div>
+        <div class="gloss-item"><span class="term-en">Right to Erasure ("Right to be Forgotten")</span><span class="term-ar">الحق في المحو / الحق في النسيان</span><span class="term-def">يحق للمستخدم طلب حذف بياناته بالكامل (يُنفَّذ بـ DELETE).</span></div>
+        <div class="gloss-item"><span class="term-en">Opt-Out</span><span class="term-ar">إلغاء الاشتراك / الانسحاب</span><span class="term-def">رفض المستخدم لمشاركة/بيع بياناته الشخصية - أساس CCPA.</span></div>
+        <div class="gloss-item"><span class="term-en">Data Anonymization / Masking</span><span class="term-ar">إخفاء هوية البيانات / إقناع البيانات</span><span class="term-def">إخفاء جزء من البيانات الحساسة (مثل إظهار آخر 4 أرقام فقط) لحمايتها أثناء المعالجة.</span></div>
+        <div class="gloss-item"><span class="term-en">Data Minimization</span><span class="term-ar">تقليل البيانات</span><span class="term-def">جمع البيانات الضرورية فقط - استراتيجية امتثال استباقية تقلل المخاطر.</span></div>
+        <div class="gloss-item"><span class="term-en">Encryption at Rest / In Transit</span><span class="term-ar">التشفير أثناء التخزين / أثناء النقل</span><span class="term-def">تشفير البيانات وهي على القرص (Rest) وأثناء انتقالها عبر الشبكة (Transit).</span></div>
+        <div class="gloss-item"><span class="term-en">Audit Trail / Audit Log</span><span class="term-ar">سجل التدقيق</span><span class="term-def">سجل يوثّق من وصل لأي بيانات ومتى - يحقق الشفافية وقابلية المحاسبة.</span></div>
+        <div class="gloss-item"><span class="term-en">AES_ENCRYPT()</span><span class="term-ar">دالة تشفير AES</span><span class="term-def">دالة SQL تُستخدم لتشفير البيانات الحساسة (مثل سجلات المرضى) - مرتبطة بـ HIPAA.</span></div>
+        <div class="gloss-item"><span class="term-en">general_log (MySQL)</span><span class="term-ar">سجل الاستعلامات العام</span><span class="term-def">سجل MySQL الذي يوثق كل الاستعلامات المنفّذة - يُفعَّل بـ <code class="inline-sql">SET GLOBAL general_log='ON';</code></span></div>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <h3>🔗 تمرين توصيل 1 - مفاهيم الفصل 9 <span class="en">Matching Exercise – Chapter 9 Concepts</span></h3>
+      <p class="subhead">وصّل كل مفهوم بتعريفه الصحيح، ثم تحقق من إجابتك بالأسفل.</p>
+      <table class="match-table">
+        <tr><th>المفهوم <span class="en" style="font-weight:600;display:block;">Concept</span></th><th>التعريف (مرتب عشوائياً) <span class="en" style="font-weight:600;display:block;">Definition (shuffled)</span></th></tr>
+        <tr><td><b>A.</b> Zero Trust Architecture</td><td><b>1.</b> Allows computation on encrypted data without decryption.<br><span dir="rtl">يسمح بالحساب على بيانات مشفرة دون فك تشفيرها.</span></td></tr>
+        <tr><td><b>B.</b> Homomorphic Encryption</td><td><b>2.</b> "Never trust, always verify" — every access request is verified.<br><span dir="rtl">"لا تثق أبداً، تحقق دائماً" - يُتحقق من كل طلب وصول.</span></td></tr>
+        <tr><td><b>C.</b> Post-Quantum Cryptography</td><td><b>3.</b> Uses anomaly detection to spot SQL injection in real time.<br><span dir="rtl">يستخدم اكتشاف الشذوذ لرصد هجمات حقن SQL لحظياً.</span></td></tr>
+        <tr><td><b>D.</b> Blockchain</td><td><b>4.</b> Quantum-resistant algorithms such as lattice-based cryptography.<br><span dir="rtl">خوارزميات مقاومة للحوسبة الكمومية مثل التشفير القائم على الشبكات.</span></td></tr>
+        <tr><td><b>E.</b> Secure Multi-Party Computation</td><td><b>5.</b> Immutable, decentralized records — ideal for audit trails.<br><span dir="rtl">سجلات غير قابلة للتغيير ولا مركزية - مثالية لسجلات التدقيق.</span></td></tr>
+        <tr><td><b>F.</b> AI/ML in Database Security</td><td><b>6.</b> Multiple organizations jointly compute a result without revealing private inputs.<br><span dir="rtl">عدة مؤسسات تحسب نتيجة مشتركة دون كشف بياناتها الخاصة.</span></td></tr>
+      </table>
+      <details class="answer-toggle"><summary>✅ إظهار الإجابات الصحيحة (Show Answer Key)</summary>
+        <div class="model-answer">
+          <b>A → 2</b> (Zero Trust = التحقق الدائم) | <b>B → 1</b> (Homomorphic = حساب بدون فك تشفير) | <b>C → 4</b> (Post-Quantum = خوارزميات مقاومة للكم) | <b>D → 5</b> (Blockchain = سجلات ثابتة ولا مركزية) | <b>E → 6</b> (SMPC = حساب جماعي بدون كشف) | <b>F → 3</b> (AI/ML = اكتشاف الشذوذ لتهديدات مثل SQL Injection)
+        </div>
+      </details>
+    </div>
+
+    <div class="cheat-card">
+      <h3>🔗 تمرين توصيل 2 - لوائح الفصل 10 <span class="en">Matching Exercise – Chapter 10 Regulations</span></h3>
+      <p class="subhead">صنّف كل عبارة تحت اللائحة المناسبة: GDPR أم CCPA أم HIPAA؟</p>
+      <table class="match-table">
+        <tr><th>#</th><th>العبارة <span class="en" style="font-weight:600;display:block;">Statement</span></th><th>اللائحة؟ <span class="en" style="font-weight:600;display:block;">Which regulation?</span></th></tr>
+        <tr><td>1</td><td>Focuses on the "Do Not Sell My Data" right.<br><span dir="rtl">يركز على حق "عدم بيع بياناتي".</span></td><td>؟</td></tr>
+        <tr><td>2</td><td>Fines can reach €20 million or 4% of global turnover.<br><span dir="rtl">قد تصل الغرامة إلى 20 مليون يورو أو 4% من الإيرادات العالمية.</span></td><td>؟</td></tr>
+        <tr><td>3</td><td>Requires encrypting patient records using AES.<br><span dir="rtl">يتطلب تشفير سجلات المرضى باستخدام AES.</span></td><td>؟</td></tr>
+        <tr><td>4</td><td>Applicable specifically within the European Union.<br><span dir="rtl">يُطبَّق خصيصاً داخل الاتحاد الأوروبي.</span></td><td>؟</td></tr>
+        <tr><td>5</td><td>Fines range from $100 to $50,000 per violation.<br><span dir="rtl">تتراوح الغرامة بين 100 و50,000 دولار لكل مخالفة.</span></td><td>؟</td></tr>
+        <tr><td>6</td><td>Empowers residents of a U.S. state to control their data.<br><span dir="rtl">يمنح سكان ولاية أمريكية حق التحكم في بياناتهم.</span></td><td>؟</td></tr>
+        <tr><td>7</td><td>"Right to Erasure" is implemented via a DELETE statement.<br><span dir="rtl">"الحق في المحو" يُنفَّذ بأمر DELETE.</span></td><td>؟</td></tr>
+        <tr><td>8</td><td>Fines can reach $7,500 per violation.<br><span dir="rtl">قد تصل الغرامة إلى 7,500 دولار لكل مخالفة.</span></td><td>؟</td></tr>
+        <tr><td>9</td><td>Requires access logs for sensitive health data.<br><span dir="rtl">يتطلب سجلات وصول للبيانات الصحية الحساسة.</span></td><td>؟</td></tr>
+      </table>
+      <details class="answer-toggle"><summary>✅ إظهار الإجابات الصحيحة (Show Answer Key)</summary>
+        <div class="model-answer">
+          1=CCPA | 2=GDPR | 3=HIPAA | 4=GDPR | 5=HIPAA | 6=CCPA | 7=GDPR | 8=CCPA | 9=HIPAA
+          <br><br><b>الخلاصة:</b> GDPR → 2,4,7 (أوروبا + غرامات كبيرة + Erasure) | CCPA → 1,6,8 (كاليفورنيا + Opt-Out + غرامة لكل مخالفة) | HIPAA → 3,5,9 (صحة + تشفير + سجلات وصول)
+        </div>
+      </details>
+    </div>
+
+    <div class="cheat-card">
+      <h3>📚 المراجع المذكورة في الفصلين <span class="en">References Cited</span></h3>
+      <table class="cheat">
+        <tr><th>الفصل <span class="en" style="font-weight:600;display:block;">Chapter</span></th><th>المرجع (إنجليزي) <span class="en" style="font-weight:600;display:block;">Reference (English)</span></th><th>الترجمة <span class="en" style="font-weight:600;display:block;">Arabic Translation</span></th></tr>
+        <tr><td>9</td><td class="en">National Institute of Standards and Technology (NIST) – Post-Quantum Cryptography Guidelines</td><td>المعهد الوطني الأمريكي للمعايير والتقنية - إرشادات التشفير ما بعد الكمومي</td></tr>
+        <tr><td>9</td><td class="en">Gartner – Top Security Trends for 2025</td><td>جارتنر - أهم الاتجاهات الأمنية لعام 2025</td></tr>
+        <tr><td>9</td><td class="en">OWASP – AI in Cybersecurity Whitepaper</td><td>أواسب - ورقة بحثية حول الذكاء الاصطناعي في الأمن السيبراني</td></tr>
+        <tr><td>10</td><td class="en">Official GDPR Documentation</td><td>الوثائق الرسمية للائحة GDPR</td></tr>
+        <tr><td>10</td><td class="en">CCPA Compliance Guidelines</td><td>إرشادات الامتثال لقانون CCPA</td></tr>
+        <tr><td>10</td><td class="en">MySQL Documentation: Security and Audit Features</td><td>وثائق MySQL: ميزات الأمان والتدقيق</td></tr>
+      </table>
+      <p class="small-note">📝 ملاحظة: قد يسأل الاختبار سؤال اختيار من متعدد بسيط مثل "أي جهة تنشر إرشادات التشفير ما بعد الكمومي؟" والجواب: <b>NIST</b>.</p>
+    </div>
+
+  </div>
+
+  <!-- ============ CHAPTER 9 ============ -->
+  <h2 class="section-title" id="ch9">📗 الفصل 9 <span class="en">Emerging Trends &amp; Future Directions in Database Security</span></h2>
+  <p class="subhead">الاتجاهات الناشئة والتوجهات المستقبلية في أمن قواعد البيانات — د. أحمد عبّا هارونا، جامعة حفر الباطن</p>
+  <div class="ch-toolbar">
+    <button onclick="toggleChapter('ch9-list',true)">فتح كل بطاقات الفصل 9</button>
+    <button onclick="toggleChapter('ch9-list',false)">إغلاق كل بطاقات الفصل 9</button>
+  </div>
+  <div id="ch9-list"></div>
+
+  <!-- ============ CHAPTER 10 ============ -->
+  <h2 class="section-title" id="ch10">📘 الفصل 10 <span class="en">Data Privacy Regulations &amp; Compliance in Database Security</span></h2>
+  <p class="subhead">لوائح خصوصية البيانات والامتثال في أمن قواعد البيانات — د. أحمد عبّا هارونا، جامعة حفر الباطن</p>
+  <div class="ch-toolbar">
+    <button onclick="toggleChapter('ch10-list',true)">فتح كل بطاقات الفصل 10</button>
+    <button onclick="toggleChapter('ch10-list',false)">إغلاق كل بطاقات الفصل 10</button>
+  </div>
+  <div id="ch10-list"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="footer-box">
+    <h3>🌟 بالتوفيق في اختبارك!</h3>
+    <p>راجعت المحتوى كاملاً مرتين؟ ركّز الآن على "📌 المرجع السريع" و"الأسئلة المقالية" في كل بطاقة — هذا هو شكل الاختبار الحقيقي لهذا الفصل.</p>
+    <p style="direction:ltr;font-family:var(--font-en);">You've got this. Good luck! 💪</p>
+  </div>
+
+</div>
+
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى">⬆️</button>
+
+<script>
+/* ============================================================
+   HELPER RENDERERS
+   ============================================================ */
+function renderQuestion(q, qid){
+  let html = `<div class="question">`;
+  let typeLabel = q.type==='essay' ? 'سؤال مقالي / Essay' : (q.type==='tf' ? 'صح أم خطأ / True-False' : 'اختر الإجابة الصحيحة / MCQ');
+  html += `<div class="q-text"><span class="qtype">${typeLabel}</span>${q.q}</div>`;
+  if(q.type==='essay'){
+    html += `<details class="answer-toggle"><summary>📝 إظهار الإجابة النموذجية (Show Model Answer)</summary><div class="model-answer">${q.model}</div></details>`;
+  } else {
+    html += `<div class="options">`;
+    q.options.forEach((opt,i)=>{
+      html += `<button class="opt-btn" data-correct="${i===q.correct}" onclick="checkAnswer(this,'${qid}-exp')">${opt}</button>`;
+    });
+    html += `</div>`;
+    html += `<div class="explain-reveal" id="${qid}-exp"><b>💡 التعليل (Explanation):</b> ${q.why}</div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function renderTopic(t){
+  let h = `<details class="topic-card" id="${t.id}">`;
+  h += `<summary><span class="t-num">${t.num}</span><span class="t-title"><span class="en">${t.enTitle}</span><span class="ar">${t.arTitle}</span></span><span class="chev">▶</span></summary>`;
+  h += `<div class="topic-body">`;
+  h += `<div class="seg seg-en"><div class="seg-label">🔵 النص الأصلي (Original Text – English)</div><div class="seg-content">${t.original}</div></div>`;
+  h += `<div class="seg seg-ar"><div class="seg-label">🟢 الترجمة (Arabic Translation)</div><div class="seg-content">${t.translation}</div></div>`;
+  h += `<div class="seg seg-exp"><div class="seg-label">🟡 الشرح المبسّط (Explanation)</div><div class="seg-content">${t.explanation}</div></div>`;
+  h += `<div class="seg seg-q"><div class="seg-label">🟣 أسئلة تدريبية (Practice Questions)</div>`;
+  t.questions.forEach((q,i)=>{ h += renderQuestion(q, `${t.id}-q${i}`); });
+  h += `</div>`;
+  h += `</div></details>`;
+  return h;
+}
+
+/* ============================================================
+   INTERACTIONS
+   ============================================================ */
+function checkAnswer(btn, expId){
+  const group = btn.parentElement;
+  const buttons = group.querySelectorAll('button');
+  const isCorrect = btn.dataset.correct === 'true';
+  buttons.forEach(b=>{
+    b.disabled = true;
+    if(b.dataset.correct === 'true') b.classList.add('correct');
+  });
+  if(!isCorrect) btn.classList.add('incorrect');
+  const exp = document.getElementById(expId);
+  if(exp) exp.style.display = 'block';
+}
+
+function toggleAll(open){
+  document.querySelectorAll('details').forEach(d=>d.open=open);
+}
+function toggleChapter(containerId, open){
+  document.getElementById(containerId).querySelectorAll('details.topic-card').forEach(d=>d.open=open);
+}
+
+function filterTopics(){
+  const term = document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('details.topic-card').forEach(d=>{
+    const text = d.textContent.toLowerCase();
+    const match = term === '' || text.includes(term);
+    d.style.display = match ? '' : 'none';
+    if(term !== '' && match) d.open = true;
+    if(term === '') d.open = false;
+  });
+}
+
+window.addEventListener('scroll', ()=>{
+  document.getElementById('backTop').style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+
+/* ============================================================
+   DATA — CHAPTER 9
+   ============================================================ */
+const ch9Data = [
+{
+  id:'c9t1', num:1,
+  enTitle:'Why Emerging Trends Matter',
+  arTitle:'لماذا تهم الاتجاهات الناشئة؟',
+  original:`<p><strong>Why Emerging Trends Matter (Database Security Context):</strong></p>
+<ol>
+<li>Rapid evolution of cyber threats requires continuous innovation.</li>
+<li>Growing adoption of IoT and Big Data increases attack surfaces.</li>
+<li>Compliance with new regulations demands adaptive security measures.</li>
+</ol>`,
+  translation:`<ol>
+<li>التطور السريع للتهديدات السيبرانية يستدعي الابتكار المستمر.</li>
+<li>تبنّي إنترنت الأشياء (IoT) والبيانات الضخمة (Big Data) بشكل متزايد يُوسّع مساحات الهجوم (Attack Surfaces).</li>
+<li>الامتثال للوائح الجديدة يتطلب إجراءات أمنية مرنة وقابلة للتكيف.</li>
+</ol>`,
+  explanation:`<p>هذه الشريحة تجيب عن سؤال جوهري: <b>لماذا يجب أن أهتم بالاتجاهات الجديدة في أمن قواعد البيانات؟</b></p>
+<p><b>السبب الأول:</b> المهاجمون يتطورون باستمرار — ما كان آمناً أمس قد لا يكون كافياً اليوم. لذا التقنيات الأمنية يجب أن تتجدد.</p>
+<p><b>السبب الثاني:</b> مع انتشار الـ <span class="en-term">IoT (Internet of Things)</span> (إنترنت الأشياء) — ملايين الأجهزة المتصلة — والبيانات الضخمة، زادت "نقاط الضعف" التي يستهدفها المهاجمون <span class="en-term">(Attack Surfaces)</span> (مساحات الهجوم).</p>
+<p><b>السبب الثالث:</b> القوانين الجديدة مثل GDPR وCCPA وHIPAA (ستأتي في الفصل 10) تفرض على المؤسسات تحديث أمنها باستمرار أو تواجه غرامات ضخمة.</p>`,
+  questions:[
+    {type:'tf', q:'Growing adoption of IoT <em>decreases</em> the attack surface in database systems.<br><span dir="rtl">التبنّي المتزايد لإنترنت الأشياء <b>يقلّل</b> مساحة الهجوم في قواعد البيانات.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — العبارة الصحيحة هي العكس تماماً. إنترنت الأشياء (IoT) والبيانات الضخمة (Big Data) <b>تُوسّع</b> (تزيد) مساحة الهجوم <b>(increases attack surfaces)</b>، ولا تقلّلها. كلما زاد عدد الأجهزة المتصلة، زادت نقاط الدخول المحتملة للمهاجمين.`},
+    {type:'mcq', q:'Which of the following is NOT listed as a reason why emerging trends in database security matter?<br><span dir="rtl">أيٌّ من التالي <b>ليس</b> سبباً مذكوراً لأهمية الاتجاهات الناشئة في أمن قواعد البيانات؟</span>',
+    options:['A. Rapid evolution of cyber threats requires continuous innovation. (التطور السريع للتهديدات يستدعي الابتكار المستمر.)','B. Growing adoption of IoT increases attack surfaces. (تبنّي IoT يوسّع مساحات الهجوم.)','C. New database systems are always cheaper to maintain. (أنظمة قواعد البيانات الجديدة دائماً أرخص في الصيانة.)','D. Compliance with new regulations demands adaptive security. (الامتثال للوائح الجديدة يتطلب أمناً مرناً.)'],
+    correct:2, why:`✅ الجواب الصحيح هو <b>C</b> — هذه العبارة لم تُذكر في الشريحة إطلاقاً. الأسباب الثلاثة المذكورة هي: 1) التطور السريع للتهديدات، 2) توسّع مساحات الهجوم بسبب IoT وBig Data، 3) الامتثال للوائح الجديدة. تكلفة الصيانة ليست سبباً مذكوراً.`}
+  ]
+},
+{
+  id:'c9t2', num:2,
+  enTitle:'AI and Machine Learning in Database Security',
+  arTitle:'الذكاء الاصطناعي والتعلم الآلي في أمن قواعد البيانات',
+  original:`<p><strong>AI Applications in Database Security:</strong></p>
+<ul>
+<li>Real-time threat detection using anomaly detection algorithms.</li>
+<li>Automated responses to potential breaches.</li>
+</ul>
+<p><strong>Example:</strong> AI detecting unusual query patterns that may indicate an SQL injection attack.</p>`,
+  translation:`<p><strong>تطبيقات الذكاء الاصطناعي في أمن قواعد البيانات:</strong></p>
+<ul>
+<li>الكشف الفوري عن التهديدات باستخدام خوارزميات اكتشاف الشذوذ (Anomaly Detection Algorithms).</li>
+<li>الاستجابة الآلية للانتهاكات المحتملة.</li>
+</ul>
+<p><strong>مثال:</strong> يكتشف الذكاء الاصطناعي أنماط استعلام غير اعتيادية قد تدل على هجوم حقن SQL (SQL Injection Attack).</p>`,
+  explanation:`<p>الذكاء الاصطناعي <span class="en-term">(AI – Artificial Intelligence)</span> والتعلم الآلي <span class="en-term">(ML – Machine Learning)</span> يُحوّلان أمن قواعد البيانات من "رد الفعل" إلى "الاستباق".</p>
+<p><b>كيف؟</b> عن طريق <span class="en-term">Anomaly Detection</span> (اكتشاف الشذوذ) — النظام يتعلم السلوك "الطبيعي" للاستعلامات، وعندما يخرج استعلام عن هذا النمط (مثلاً: استعلام SQL يطلب حذف جدول كامل في الساعة 3 صباحاً)، يُطلق تحذيراً فوراً ويمكنه إيقاف الاستعلام تلقائياً.</p>
+<p><b>المثال المذكور:</b> <span class="en-term">SQL Injection Attack</span> (هجوم حقن SQL) — أحد أخطر أنواع الهجمات على قواعد البيانات، حيث يُدخل المهاجم أوامر SQL ضارة في حقول الإدخال. AI يستطيع رصد هذه الأنماط الغريبة قبل أن تسبب ضرراً.</p>
+<p><b>الفائدة الكبرى:</b> <span class="en-term">Automated Responses</span> (استجابات آلية) — لا حاجة لانتظار شخص بشري لاكتشاف الهجوم والتصرف، النظام يتصرف بشكل تلقائي وفوري.</p>`,
+  questions:[
+    {type:'tf', q:'AI in database security can only detect threats after they have fully occurred, not in real time.<br><span dir="rtl">الذكاء الاصطناعي في أمن قواعد البيانات يستطيع اكتشاف التهديدات فقط <b>بعد</b> وقوعها بالكامل، وليس بشكل فوري.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — العكس صحيح. أحد أبرز مزايا الذكاء الاصطناعي في أمن قواعد البيانات هو الكشف <b>الفوري (Real-time)</b> عن التهديدات باستخدام خوارزميات اكتشاف الشذوذ. كما يستطيع تقديم استجابات آلية <b>(Automated Responses)</b> قبل أن يتسع نطاق الاختراق.`},
+    {type:'mcq', q:'What AI technique is used to identify unusual query patterns that might indicate an SQL injection attack?<br><span dir="rtl">ما التقنية الذكية المستخدمة لتحديد أنماط الاستعلام غير المعتادة التي قد تدل على هجوم SQL Injection؟</span>',
+    options:['A. Blockchain — البلوكتشين','B. Anomaly Detection — اكتشاف الشذوذ','C. Data Masking — إخفاء البيانات','D. Lattice Cryptography — التشفير القائم على الشبكات'],
+    correct:1, why:`✅ الجواب <b>B – Anomaly Detection (اكتشاف الشذوذ)</b>. هذه التقنية تكتشف السلوكيات غير المعتادة (كأنماط استعلام SQL غريبة) التي قد تدل على هجوم حقن SQL. الخيارات الأخرى هي تقنيات مختلفة: Blockchain للسجلات، Data Masking لإخفاء البيانات، Lattice للتشفير.`},
+    {type:'essay', q:'Explain how Artificial Intelligence (AI) enhances database security. Include the key techniques and give one concrete example from the chapter.<br><span dir="rtl">اشرح كيف يعزز الذكاء الاصطناعي أمن قواعد البيانات. اذكر الأساليب الرئيسية ومثالاً محدداً من الشابتر.</span>',
+    model:`<p><span class="en-term">Artificial Intelligence (AI)</span> (الذكاء الاصطناعي) والتعلم الآلي <span class="en-term">(Machine Learning – ML)</span> يُعزّزان أمن قواعد البيانات من خلال ثلاثة محاور رئيسية:</p>
+<p><b>1. الكشف الفوري عن التهديدات (Real-time Threat Detection):</b> باستخدام خوارزميات اكتشاف الشذوذ <span class="en-term">(Anomaly Detection Algorithms)</span>، يتعلم النظام السلوك الطبيعي للاستعلامات ويُنبّه فور اكتشاف أي نشاط غير اعتيادي.</p>
+<p><b>2. الاستجابة الآلية (Automated Responses):</b> يمكن للنظام اتخاذ إجراءات تلقائية (مثل حجب المستخدم أو إيقاف الاستعلام) دون انتظار تدخل بشري.</p>
+<p><b>3. المثال التطبيقي (Real-World Example from Chapter):</b> AI يكتشف أنماط استعلام غير معتادة قد تدل على هجوم حقن SQL <span class="en-term">(SQL Injection Attack)</span>، وهو أحد أخطر أنواع الهجمات التي تستهدف قواعد البيانات. كذلك، المثال الحقيقي المذكور في الشابتر: شركة تجزئة كبيرة اكتشفت اختراقاً بيانياً بفضل اكتشاف الذكاء الاصطناعي لأنماط تسجيل دخول غير اعتيادية، مما أتاح احتواءه بسرعة.</p>`}
+  ]
+},
+{
+  id:'c9t3', num:3,
+  enTitle:'Blockchain for Database Security',
+  arTitle:'تقنية البلوكتشين لأمن قواعد البيانات',
+  original:`<p><strong>Blockchain – Key Features:</strong></p>
+<ul>
+<li>Immutable transaction records.</li>
+<li>Decentralized control reduces single points of failure.</li>
+</ul>
+<p><strong>Use Case:</strong> Securing audit trails in financial systems.</p>`,
+  translation:`<p><strong>البلوكتشين – الميزات الأساسية:</strong></p>
+<ul>
+<li>سجلات معاملات غير قابلة للتغيير (Immutable Transaction Records).</li>
+<li>التحكم اللامركزي (Decentralized Control) يُقلّل نقاط الفشل الفردية (Single Points of Failure).</li>
+</ul>
+<p><strong>حالة الاستخدام (Use Case):</strong> تأمين سجلات التدقيق في الأنظمة المالية.</p>`,
+  explanation:`<p>البلوكتشين <span class="en-term">(Blockchain)</span> تقنية تُحوّل الطريقة التي نسجّل بها البيانات المهمة.</p>
+<p><b>الميزة الأولى – عدم القابلية للتغيير (Immutability):</b> بمجرد تسجيل أي بيانات في البلوكتشين، يصبح من المستحيل عملياً تعديلها أو حذفها. هذا مهم جداً لـ <span class="en-term">Audit Trails</span> (سجلات التدقيق) حيث لا أحد يستطيع "الغش" في السجل.</p>
+<p><b>الميزة الثانية – اللامركزية (Decentralization):</b> البيانات لا تُخزَّن في مكان واحد (خادم مركزي)، بل توزَّع على آلاف العقد. هذا يعني أنه لا توجد "نقطة فشل واحدة" <span class="en-term">(No Single Point of Failure)</span> — حتى لو هُكِر خادم، تبقى البيانات آمنة في باقي العقد.</p>
+<p><b>التطبيق العملي (Use Case):</b> في الأنظمة المالية، كل معاملة مالية تُسجَّل في البلوكتشين وتُصبح جزءاً دائماً من السجل، مما يجعل التدقيق الحسابي شفافاً وموثوقاً ولا يمكن التلاعب به.</p>`,
+  questions:[
+    {type:'tf', q:'A major advantage of blockchain is that transaction records can be easily modified if authorized users request it.<br><span dir="rtl">من أبرز مزايا البلوكتشين أن سجلات المعاملات يمكن تعديلها بسهولة إذا طلب ذلك مستخدمون مُخوَّلون.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — هذه الجملة تتعارض مع الميزة الأساسية للبلوكتشين وهي <b>Immutability (عدم القابلية للتغيير)</b>. بمجرد تسجيل البيانات في البلوكتشين، لا يمكن تعديلها من قِبل أي أحد بما فيهم المخوَّلون — وهذا هو جوهر استخدامه لأمن سجلات التدقيق.`},
+    {type:'mcq', q:'Which blockchain feature specifically addresses the risk of a single server being compromised?<br><span dir="rtl">أي خاصية من خصائص البلوكتشين تتصدى تحديداً لخطر اختراق خادم واحد؟</span>',
+    options:['A. Immutable records — السجلات غير القابلة للتغيير','B. Decentralized control — التحكم اللامركزي','C. AI integration — دمج الذكاء الاصطناعي','D. Quantum resistance — مقاومة الحوسبة الكمومية'],
+    correct:1, why:`✅ الجواب <b>B – Decentralized control (التحكم اللامركزي)</b>. اللامركزية تعني أن البيانات موزعة على آلاف العقد وليس خادماً واحداً، مما يُلغي وجود "نقطة فشل فردية" (Single Point of Failure). حتى لو أُختُرق خادم واحد، تبقى البيانات آمنة في العقد الأخرى.`}
+  ]
+},
+{
+  id:'c9t4', num:4,
+  enTitle:'Homomorphic Encryption',
+  arTitle:'التشفير المتماثل الشكل',
+  original:`<ul>
+<li>Allows computation on encrypted data without decryption.</li>
+<li><strong>Benefit:</strong> Ensures data remains secure during processing.</li>
+<li><strong>Example:</strong> Encrypted queries on sensitive healthcare records.</li>
+</ul>`,
+  translation:`<ul>
+<li>يسمح بإجراء عمليات حسابية على البيانات المشفّرة دون الحاجة لفك تشفيرها.</li>
+<li><strong>الفائدة:</strong> يضمن بقاء البيانات آمنة أثناء المعالجة.</li>
+<li><strong>مثال:</strong> إجراء استعلامات مشفّرة على السجلات الصحية الحساسة.</li>
+</ul>`,
+  explanation:`<p>التشفير المتماثل الشكل <span class="en-term">(Homomorphic Encryption)</span> هو واحد من أذكى الاختراعات في عالم التشفير، وهو نادر التطبيق اليوم لكنه الجيل القادم.</p>
+<p><b>المشكلة التقليدية:</b> عادةً، عندما تريد معالجة أو استعلام بيانات مشفّرة، يجب أولاً فك تشفيرها — وهذا يعني أنها تصبح مكشوفة ومعرّضة للخطر لحظة المعالجة.</p>
+<p><b>الحل الذكي:</b> التشفير المتماثل يسمح بإجراء العمليات مباشرة على البيانات <b>وهي لا تزال مشفّرة</b>، ثم فك تشفير النتيجة فقط. البيانات الأصلية لم تُكشف قط!</p>
+<p><b>تشبيه مبسّط:</b> تخيل أنك تستطيع جمع عددين داخل صندوق مقفل وتحصل على مجموعهما دون أن تفتح الصندوق أو ترى الأعداد داخله.</p>
+<p><b>المثال من الشابتر:</b> السجلات الصحية الحساسة <span class="en-term">(Healthcare Records)</span> — يمكن للطبيب استعلام قاعدة بيانات مشفّرة والحصول على نتيجة، دون أن تُكشف أي بيانات مريض خلال العملية.</p>`,
+  questions:[
+    {type:'tf', q:'Homomorphic encryption requires data to be decrypted before any computation can take place.<br><span dir="rtl">يتطلب التشفير المتماثل الشكل فك تشفير البيانات قبل إجراء أي عملية حسابية عليها.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — هذا هو بالضبط عكس ما يُقدمه التشفير المتماثل الشكل (Homomorphic Encryption). الميزة الأساسية تحديداً هي أنه <b>لا يحتاج لفك التشفير</b> — يُجري العمليات على البيانات المشفّرة مباشرة، مما يضمن بقاءها آمنة طوال عملية المعالجة.`},
+    {type:'mcq', q:'Homomorphic Encryption is especially valuable in which sector according to the chapter?<br><span dir="rtl">في أي قطاع يُعدّ التشفير المتماثل الشكل ذا قيمة خاصة وفق الشابتر؟</span>',
+    options:['A. Military communications — الاتصالات العسكرية','B. Healthcare records — سجلات الرعاية الصحية','C. Social media platforms — منصات التواصل الاجتماعي','D. E-commerce transactions — معاملات التجارة الإلكترونية'],
+    correct:1, why:`✅ الجواب <b>B – Healthcare records (سجلات الرعاية الصحية)</b>. المثال المذكور صراحةً في الشابتر هو "Encrypted queries on sensitive healthcare records" — استعلامات مشفّرة على السجلات الصحية الحساسة.`},
+    {type:'essay', q:'What is homomorphic encryption? How does it differ from traditional encryption, and why is it considered a major advancement for data security?<br><span dir="rtl">ما هو التشفير المتماثل الشكل؟ كيف يختلف عن التشفير التقليدي؟ ولماذا يُعدّ تطوراً كبيراً لأمن البيانات؟</span>',
+    model:`<p><span class="en-term">Homomorphic Encryption</span> (التشفير المتماثل الشكل) هو نوع متقدم من التشفير يسمح بإجراء عمليات حسابية على البيانات المشفّرة <b>دون الحاجة لفك تشفيرها</b> أولاً.</p>
+<p><b>الفرق عن التشفير التقليدي:</b> في التشفير التقليدي، يجب فك تشفير البيانات قبل معالجتها، مما يعني تعريضها لخطر الاختراق لحظة المعالجة. أما التشفير المتماثل فيعالج البيانات وهي لا تزال مشفّرة، ثم يُفك تشفير النتيجة فقط.</p>
+<p><b>الفائدة الكبرى:</b> يضمن بقاء البيانات آمنة طوال عملية المعالجة <span class="en-term">(Data remains secure during processing)</span>.</p>
+<p><b>مثال تطبيقي:</b> إجراء استعلامات على السجلات الصحية الحساسة وهي مشفّرة — لا يطّلع أحد على البيانات الأصلية لكن يحصل على النتيجة المطلوبة.</p>`}
+  ]
+},
+{
+  id:'c9t5', num:5,
+  enTitle:'Post-Quantum Cryptography',
+  arTitle:'التشفير ما بعد الكمومي',
+  original:`<ul>
+<li><strong>Challenge:</strong> Quantum computers can break traditional encryption algorithms.</li>
+<li><strong>Solution:</strong> Developing quantum-resistant algorithms, such as lattice-based cryptography.</li>
+</ul>`,
+  translation:`<ul>
+<li><strong>التحدي:</strong> الحواسيب الكمومية (Quantum Computers) قادرة على كسر خوارزميات التشفير التقليدية.</li>
+<li><strong>الحل:</strong> تطوير خوارزميات مقاومة للحوسبة الكمومية (Quantum-Resistant Algorithms)، مثل التشفير القائم على الشبكات (Lattice-Based Cryptography).</li>
+</ul>`,
+  explanation:`<p>هذا الموضوع من أهم التوجهات المستقبلية في أمن البيانات!</p>
+<p><b>الخلفية:</b> التشفير الحالي المستخدم في الإنترنت والبنوك والمعاملات الإلكترونية (مثل RSA وECC) يعتمد على مسائل رياضية صعبة جداً على الحواسيب التقليدية (الكلاسيكية). قد تستغرق سنوات أو آلاف السنين لحلها.</p>
+<p><b>المشكلة القادمة:</b> الحواسيب الكمومية <span class="en-term">(Quantum Computers)</span> تعمل بمبادئ فيزياء الكم وقادرة على حل هذه المسائل في ثوانٍ أو دقائق — مما يعني أنها ستكسر معظم التشفير المستخدم حالياً.</p>
+<p><b>الحل المقترح في الشابتر:</b> التشفير القائم على الشبكات <span class="en-term">(Lattice-Based Cryptography)</span> — نوع من الخوارزميات يعتمد على مسائل رياضية مختلفة تجعل من الصعب على الحواسيب الكمومية كسرها أيضاً. هذه الخوارزميات تسمى "ما بعد الكمومية" <span class="en-term">(Post-Quantum)</span> لأنها ستبقى آمنة حتى بعد تطور الحوسبة الكمومية.</p>
+<p><b>من يعمل على هذا؟</b> معهد NIST الأمريكي (المذكور في مراجع الفصل 9) يعمل على وضع معايير رسمية للتشفير ما بعد الكمومي.</p>`,
+  questions:[
+    {type:'tf', q:'Current traditional encryption algorithms are completely safe against quantum computers.<br><span dir="rtl">خوارزميات التشفير التقليدية الحالية آمنة تماماً ضد الحواسيب الكمومية.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — هذا هو التحدي المحوري الذي يطرحه الشابتر. الحواسيب الكمومية (Quantum Computers) قادرة على <b>كسر</b> خوارزميات التشفير التقليدية (التحدي/Challenge). ولهذا السبب بالذات يجري تطوير خوارزميات مقاومة للحوسبة الكمومية كـ Lattice-Based Cryptography (الحل/Solution).`},
+    {type:'mcq', q:'According to the chapter, what type of cryptography is being developed to resist quantum computing attacks?<br><span dir="rtl">وفق الشابتر، ما نوع التشفير الذي يجري تطويره لمقاومة هجمات الحوسبة الكمومية؟</span>',
+    options:['A. RSA Cryptography — تشفير RSA','B. Symmetric Cryptography — التشفير المتماثل','C. Lattice-Based Cryptography — التشفير القائم على الشبكات','D. MD5 Hashing — تجزئة MD5'],
+    correct:2, why:`✅ الجواب <b>C – Lattice-Based Cryptography (التشفير القائم على الشبكات)</b>. هذا هو المثال المحدد المذكور في الشابتر كحل لمواجهة تهديد الحوسبة الكمومية. RSA وMD5 هي خوارزميات تقليدية قابلة للكسر بالحواسيب الكمومية.`},
+    {type:'mcq', q:'Which organization is cited in Chapter 9\'s references as working on Post-Quantum Cryptography guidelines?<br><span dir="rtl">أي منظمة مذكورة في مراجع الفصل 9 تعمل على إرشادات التشفير ما بعد الكمومي؟</span>',
+    options:['A. OWASP','B. Gartner','C. NIST','D. IEEE'],
+    correct:2, why:`✅ الجواب <b>C – NIST</b> (المعهد الوطني للمعايير والتقنية / National Institute of Standards and Technology). المرجع المذكور صراحةً في نهاية الشابتر هو "NIST, Post-Quantum Cryptography Guidelines". OWASP وGartner أيضاً مراجع في الشابتر لكن ليس لهذا الموضوع تحديداً.`}
+  ]
+},
+{
+  id:'c9t6', num:6,
+  enTitle:'Database Security for IoT Applications',
+  arTitle:'أمن قواعد البيانات لتطبيقات إنترنت الأشياء',
+  original:`<ol>
+<li>Massive data influx from IoT devices requires scalable security solutions.</li>
+<li>Role of edge computing in processing and securing data closer to the source.</li>
+</ol>`,
+  translation:`<ol>
+<li>الكم الهائل من البيانات المتدفقة من أجهزة إنترنت الأشياء (IoT) يستلزم حلول أمنية قابلة للتوسع (Scalable Security Solutions).</li>
+<li>دور الحوسبة الطرفية (Edge Computing) في معالجة البيانات وتأمينها بالقرب من المصدر.</li>
+</ol>`,
+  explanation:`<p>إنترنت الأشياء <span class="en-term">(IoT – Internet of Things)</span> — ملايين الأجهزة الذكية (ثلاجات، كاميرات، أجهزة طبية، مصانع ذكية) المتصلة بالإنترنت وتُنتج بيانات باستمرار.</p>
+<p><b>التحدي:</b> الكم الهائل (Massive) من هذه البيانات يصل لقواعد البيانات باستمرار — لا يمكن معالجتها جميعاً بالطريقة التقليدية. لذا الحلول الأمنية يجب أن تكون "قابلة للتوسع" <span class="en-term">(Scalable)</span> — أي تكبر وتتكيف مع حجم البيانات.</p>
+<p><b>الحل – الحوسبة الطرفية <span class="en-term">(Edge Computing)</span>:</b> بدلاً من إرسال كل البيانات للسحابة أو الخادم المركزي لمعالجتها (وهو بطيء وخطر)، تُعالَج البيانات ويُؤمَّن جزء منها مباشرةً في الجهاز أو قريباً منه "على الطرف" <span class="en-term">(at the Edge)</span>. هذا يقلل من وقت الاستجابة ويُحسّن الأمان لأن البيانات الحساسة لا تنتقل عبر الشبكة.</p>`,
+  questions:[
+    {type:'tf', q:'Edge computing helps secure IoT data by processing it closer to its source rather than sending all data to a central server.<br><span dir="rtl">تساعد الحوسبة الطرفية في تأمين بيانات IoT من خلال معالجتها قريباً من مصدرها بدلاً من إرسال كل البيانات لخادم مركزي.</span>',
+    options:['صح (True)','خطأ (False)'],correct:0,
+    why:`✅ <b>صح</b> — هذا هو بالضبط دور الحوسبة الطرفية (Edge Computing) المذكور في الشابتر. معالجة البيانات "قريباً من المصدر" تعني تحسين الأمان (البيانات الحساسة لا تُرسَل عبر الشبكة المكشوفة) وتحسين الأداء (أقل تأخير).`},
+    {type:'mcq', q:'Why do IoT applications specifically need "scalable" security solutions?<br><span dir="rtl">لماذا تحتاج تطبيقات IoT تحديداً لحلول أمنية "قابلة للتوسع"؟</span>',
+    options:['A. Because IoT devices are very expensive — لأن أجهزة IoT باهظة الثمن','B. Because of the massive influx of data generated by IoT devices — بسبب الكم الهائل من البيانات المنتجة من أجهزة IoT','C. Because IoT devices use outdated encryption — لأن أجهزة IoT تستخدم تشفيراً قديماً','D. Because IoT runs on quantum networks — لأن IoT يعمل على شبكات كمومية'],
+    correct:1, why:`✅ الجواب <b>B</b> — السبب المحدد المذكور في الشابتر هو "Massive data influx from IoT devices" (الكم الهائل من البيانات المتدفقة من أجهزة IoT). هذا الكم يتطلب حلولاً أمنية قابلة للتوسع (Scalable) تستطيع التكيف مع حجم البيانات المتزايد.`}
+  ]
+},
+{
+  id:'c9t7', num:7,
+  enTitle:'Zero Trust Architecture (ZTA)',
+  arTitle:'هيكلية الثقة الصفرية',
+  original:`<ul>
+<li><strong>Principle:</strong> "Never trust, always verify."</li>
+<li><strong>Application:</strong> Verifies user identity and device security before granting database access.</li>
+</ul>`,
+  translation:`<ul>
+<li><strong>المبدأ:</strong> "لا تثق أبداً، تحقق دائماً." ("Never trust, always verify.")</li>
+<li><strong>التطبيق:</strong> يتحقق من هوية المستخدم وأمان الجهاز قبل منح الوصول لقاعدة البيانات.</li>
+</ul>`,
+  explanation:`<p>هيكلية الثقة الصفرية <span class="en-term">(Zero Trust Architecture – ZTA)</span> تتحدى الفكرة التقليدية القائلة "إذا كنت داخل الشبكة، فأنت موثوق".</p>
+<p><b>الفكرة التقليدية القديمة:</b> بمجرد أن تتصل بشبكة الشركة (داخلياً)، يُعتبر جهازك موثوقاً وتحصل على صلاحيات واسعة.</p>
+<p><b>المشكلة:</b> إذا اخترق المهاجم الشبكة الداخلية (مثلاً عبر موظف مُخدوع)، يصبح لديه وصول واسع لكل شيء.</p>
+<p><b>حل ZTA:</b> لا يُوجد "ثقة تلقائية" — حتى لو كنت داخل الشبكة أو كنت موظفاً في الشركة. <b>كل طلب وصول يُتحقق منه من جديد</b>، بما في ذلك: 1) هوية المستخدم <span class="en-term">(User Identity)</span> و2) أمان الجهاز المستخدم <span class="en-term">(Device Security)</span>.</p>
+<p><b>الجملة السحرية للحفظ:</b> <span class="en-term">"Never trust, always verify."</span> — لا تثق أبداً، تحقق دائماً.</p>`,
+  questions:[
+    {type:'tf', q:'Under Zero Trust Architecture, users who are already connected to the internal corporate network are automatically granted database access without additional verification.<br><span dir="rtl">في هيكلية الثقة الصفرية، يُمنح المستخدمون المتصلون بالشبكة الداخلية للشركة وصولاً تلقائياً لقاعدة البيانات دون تحقق إضافي.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — هذا هو عكس مبدأ الثقة الصفرية تماماً. ZTA يقوم على مبدأ "Never trust, always verify" — حتى المستخدمون الداخليون يجب التحقق من هويتهم ومن أمان أجهزتهم قبل كل وصول لقاعدة البيانات. لا توجد "ثقة تلقائية" في هذا النموذج.`},
+    {type:'mcq', q:'What does the "Zero" in Zero Trust Architecture refer to?<br><span dir="rtl">إلى ماذا تشير كلمة "صفري/Zero" في هيكلية الثقة الصفرية؟</span>',
+    options:['A. Zero encryption — صفر تشفير','B. Zero cost — صفر تكلفة','C. Zero implicit trust granted to any user or device by default — صفر ثقة ضمنية ممنوحة لأي مستخدم أو جهاز بشكل افتراضي','D. Zero network connectivity — صفر اتصال بالشبكة'],
+    correct:2, why:`✅ الجواب <b>C</b> — "Zero" تعني أنه لا توجد أي ثقة ضمنية أو تلقائية ممنوحة لأي مستخدم أو جهاز، حتى داخل الشبكة. كل وصول يتطلب تحققاً صريحاً (Explicit Verification). المبدأ الجوهري: "Never trust, always verify."`}
+  ]
+},
+{
+  id:'c9t8', num:8,
+  enTitle:'Secure Multi-Party Computation (SMPC)',
+  arTitle:'الحوسبة الآمنة متعددة الأطراف',
+  original:`<ul>
+<li><strong>Definition:</strong> Allows multiple parties to compute a function over their inputs without revealing the inputs to each other.</li>
+<li><strong>Use Case:</strong> Collaborative analytics across different organizations.</li>
+</ul>`,
+  translation:`<ul>
+<li><strong>التعريف:</strong> تسمح لعدة أطراف بحساب دالة معينة على مدخلاتها دون الكشف عن تلك المدخلات لبعضها البعض.</li>
+<li><strong>حالة الاستخدام (Use Case):</strong> التحليلات التعاونية (Collaborative Analytics) عبر منظمات مختلفة.</li>
+</ul>`,
+  explanation:`<p>الحوسبة الآمنة متعددة الأطراف <span class="en-term">(SMPC – Secure Multi-Party Computation)</span> تحلّ مشكلة جوهرية: كيف يتعاون طرفان أو أكثر على تحليل بياناتهم المشتركة دون أن يكشف أي طرف بياناته الخاصة للطرف الآخر؟</p>
+<p><b>مثال توضيحي:</b> ثلاثة مستشفيات تريد معرفة متوسط رواتب أطبائها مجتمعةً، لكن لا يريد أي مستشفى كشف رواتبه للمستشفيات الأخرى. SMPC يحل هذه المشكلة — كل مستشفى يُدخل بياناته المشفّرة، يُحسب المتوسط الكلي، وتحصل كل منظمة على النتيجة دون معرفة بيانات الآخرين.</p>
+<p><b>حالة الاستخدام (Use Case):</b> <span class="en-term">Collaborative Analytics</span> (التحليلات التعاونية) — تتعاون منظمات مختلفة على تحليل البيانات وتحقيق رؤى مفيدة دون انتهاك خصوصية البيانات الخاصة بكل منظمة.</p>`,
+  questions:[
+    {type:'tf', q:'In SMPC, all participating organizations must share their raw (unencrypted) data with each other to perform collaborative analytics.<br><span dir="rtl">في SMPC، يجب على جميع المنظمات المشاركة مشاركة بياناتها الخام (غير المشفّرة) مع بعضها لإجراء التحليلات التعاونية.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — هذا يتعارض مع الفكرة الجوهرية للـ SMPC. الهدف الأساسي من الحوسبة الآمنة متعددة الأطراف هو بالضبط <b>إجراء الحسابات المشتركة دون الكشف عن المدخلات الخاصة لكل طرف</b> للأطراف الأخرى. لا يجب مشاركة البيانات الخام إطلاقاً.`},
+    {type:'mcq', q:'A consortium of hospitals wants to calculate combined medical statistics without revealing individual patient data to each other. Which technology from Chapter 9 is best suited for this?<br><span dir="rtl">تريد مجموعة من المستشفيات حساب إحصاءات طبية مشتركة دون الكشف عن بيانات المرضى الفردية. أي تقنية من الفصل 9 هي الأنسب؟</span>',
+    options:['A. Blockchain — البلوكتشين','B. Zero Trust Architecture — هيكلية الثقة الصفرية','C. Secure Multi-Party Computation (SMPC) — الحوسبة الآمنة متعددة الأطراف','D. Homomorphic Encryption — التشفير المتماثل الشكل'],
+    correct:2, why:`✅ الجواب <b>C – SMPC</b>. السيناريو يصف تحديداً "collaborative analytics across different organizations without revealing private inputs" — وهذا هو بالضبط تعريف SMPC وحالة استخدامه المذكورة في الشابتر. (ملاحظة: Homomorphic Encryption قد يكون مناسباً في سياقات أخرى، لكن SMPC هو الأنسب للتعاون بين منظمات متعددة.)`}
+  ]
+},
+{
+  id:'c9t9', num:9,
+  enTitle:'Challenges in Adopting Emerging Security Trends',
+  arTitle:'تحديات تبنّي الاتجاهات الأمنية الناشئة',
+  original:`<ol>
+<li>High computational costs for advanced encryption methods.</li>
+<li>Complexity of integrating AI/ML solutions into existing systems.</li>
+<li>Lack of expertise in quantum-safe cryptographic implementations.</li>
+</ol>`,
+  translation:`<ol>
+<li>التكاليف الحسابية المرتفعة للأساليب المتقدمة في التشفير.</li>
+<li>تعقيد دمج حلول الذكاء الاصطناعي والتعلم الآلي (AI/ML) في الأنظمة القائمة.</li>
+<li>شح الخبرات في تطبيقات التشفير الآمن كمياً (Quantum-Safe Cryptographic Implementations).</li>
+</ol>`,
+  explanation:`<p>الشابتر لا يتجاهل التحديات الواقعية لتبني هذه التقنيات الجديدة:</p>
+<p><b>التحدي الأول – التكلفة الحسابية (High Computational Costs):</b> التشفير المتماثل الشكل (Homomorphic Encryption) مثلاً بطيء جداً حالياً ويحتاج موارد حوسبية ضخمة مقارنة بالتشفير التقليدي. هذا يجعله غير عملي لكثير من التطبيقات حالياً.</p>
+<p><b>التحدي الثاني – تعقيد الدمج (Complexity of Integration):</b> الأنظمة القائمة (Legacy Systems) صُممت قبل عصر الذكاء الاصطناعي — إضافة AI/ML إليها ليست مجرد "تثبيت تطبيق" بل تتطلب إعادة هندسة معمارية كاملة في كثير من الأحيان.</p>
+<p><b>التحدي الثالث – شح الخبرات (Lack of Expertise):</b> التشفير ما بعد الكمومي مجال حديث جداً — عدد الخبراء المتخصصين في تطبيق هذه الخوارزميات لا يزال محدوداً عالمياً، مما يجعل التطبيق الصحيح صعب التحقيق.</p>`,
+  questions:[
+    {type:'mcq', q:'According to Chapter 9, which of the following is NOT listed as a challenge in adopting emerging database security trends?<br><span dir="rtl">وفق الفصل 9، أيٌّ مما يلي <b>ليس</b> من التحديات المذكورة لتبني الاتجاهات الأمنية الناشئة؟</span>',
+    options:['A. High computational costs for advanced encryption. (التكاليف الحسابية المرتفعة للتشفير المتقدم.)','B. Complexity of integrating AI/ML into existing systems. (تعقيد دمج AI/ML في الأنظمة القائمة.)','C. Lack of expertise in quantum-safe cryptographic implementations. (شح الخبرات في تطبيقات التشفير الآمن كمياً.)','D. Difficulty in obtaining software licenses for open-source tools. (صعوبة الحصول على تراخيص برامج للأدوات مفتوحة المصدر.)'],
+    correct:3, why:`✅ الجواب <b>D</b> — صعوبة الحصول على تراخيص برامج للأدوات مفتوحة المصدر لم تُذكر في الشابتر كتحدٍّ. التحديات الثلاثة المذكورة صراحةً هي: 1) التكاليف الحسابية المرتفعة، 2) تعقيد دمج AI/ML، 3) شح الخبرات في التشفير الآمن كمياً.`},
+    {type:'essay', q:'List and briefly explain the three main challenges organizations face when trying to adopt emerging database security technologies. (Chapter 9)<br><span dir="rtl">اذكر واشرح بإيجاز التحديات الثلاثة الرئيسية التي تواجهها المؤسسات عند محاولة تبني تقنيات أمن قواعد البيانات الناشئة. (الفصل 9)</span>',
+    model:`<p>وفق الفصل 9، تواجه المؤسسات ثلاثة تحديات رئيسية:</p>
+<p><b>1. التكاليف الحسابية المرتفعة (High Computational Costs):</b> أساليب التشفير المتقدمة مثل التشفير المتماثل الشكل (Homomorphic Encryption) تتطلب موارد حوسبية ضخمة وهي مكلفة من حيث الأداء.</p>
+<p><b>2. تعقيد الدمج مع الأنظمة القائمة (Complexity of Integrating AI/ML into Existing Systems):</b> إضافة حلول الذكاء الاصطناعي والتعلم الآلي للأنظمة القديمة (Legacy Systems) يتطلب جهداً هندسياً كبيراً وإعادة بناء أجزاء من البنية التحتية.</p>
+<p><b>3. شح الخبرات (Lack of Expertise):</b> نقص الكوادر المتخصصة في تطبيقات التشفير الآمن كمياً (Quantum-Safe Cryptographic Implementations)، وهو مجال تقني جديد يفتقر العالم حالياً لعدد كافٍ من المتخصصين فيه.</p>`}
+  ]
+},
+{
+  id:'c9t10', num:10,
+  enTitle:'Proactive vs. Reactive Security — Key Tools for the Future — Ethical Considerations',
+  arTitle:'الأمن الاستباقي مقابل التفاعلي — أدوات المستقبل — الاعتبارات الأخلاقية',
+  original:`<p><strong>Proactive vs. Reactive Security:</strong></p>
+<ul>
+<li><strong>Proactive Measures:</strong> AI-based monitoring, zero trust access.</li>
+<li><strong>Reactive Measures:</strong> Incident response plans, disaster recovery.</li>
+</ul>
+<p><strong>Key Tools for the Future:</strong></p>
+<ol>
+<li>Open-source frameworks for post-quantum cryptography.</li>
+<li>AI-driven security platforms like Darktrace and CrowdStrike.</li>
+<li>Blockchain platforms for immutable audit trails.</li>
+</ol>
+<p><strong>Ethical Considerations in Database Security:</strong></p>
+<ol>
+<li>Balancing privacy and data utility.</li>
+<li>Ethical use of AI in decision-making processes.</li>
+</ol>`,
+  translation:`<p><strong>الأمن الاستباقي مقابل التفاعلي:</strong></p>
+<ul>
+<li><strong>الإجراءات الاستباقية (Proactive Measures):</strong> المراقبة القائمة على الذكاء الاصطناعي، الوصول وفق نموذج الثقة الصفرية (Zero Trust).</li>
+<li><strong>الإجراءات التفاعلية (Reactive Measures):</strong> خطط الاستجابة للحوادث (Incident Response Plans)، التعافي من الكوارث (Disaster Recovery).</li>
+</ul>
+<p><strong>أدوات المستقبل الرئيسية (Key Tools for the Future):</strong></p>
+<ol>
+<li>أطر مفتوحة المصدر (Open-Source Frameworks) للتشفير ما بعد الكمومي.</li>
+<li>منصات أمن مدفوعة بالذكاء الاصطناعي مثل Darktrace وCrowdStrike.</li>
+<li>منصات البلوكتشين لسجلات التدقيق الثابتة (Immutable Audit Trails).</li>
+</ol>
+<p><strong>الاعتبارات الأخلاقية في أمن قواعد البيانات:</strong></p>
+<ol>
+<li>الموازنة بين الخصوصية وفائدة البيانات.</li>
+<li>الاستخدام الأخلاقي للذكاء الاصطناعي في عمليات اتخاذ القرار.</li>
+</ol>`,
+  explanation:`<p>هذه الشريحة تجمع ثلاثة مفاهيم ختامية مهمة:</p>
+<p><b>الأمن الاستباقي vs التفاعلي:</b> <span class="en-term">Proactive</span> = تمنع الحادثة قبل وقوعها (مراقبة AI، ZTA). <span class="en-term">Reactive</span> = تتعامل مع الحادثة بعد وقوعها (خطة استجابة، تعافٍ من كوارث). الأفضل دائماً هو الجمع بين الاثنين، مع التركيز على الاستباقي.</p>
+<p><b>أدوات المستقبل:</b> يذكر الشابتر: 1) أطر مفتوحة المصدر للتشفير ما بعد الكمومي 2) منصات AI للأمن مثل <span class="en-term">Darktrace</span> و<span class="en-term">CrowdStrike</span> 3) منصات البلوكتشين. (احفظ أسماء المنصتين Darktrace وCrowdStrike قد تأتي في سؤال!)</p>
+<p><b>الاعتبارات الأخلاقية:</b> الذكاء الاصطناعي يمكن أن يتخذ قرارات تؤثر على الناس (مثلاً: حجب وصول موظف). يجب: 1) الموازنة بين الخصوصية والاستفادة من البيانات، 2) ضمان أن قرارات AI عادلة وأخلاقية.</p>`,
+  questions:[
+    {type:'mcq', q:'Implementing an "Incident Response Plan" (خطة الاستجابة للحوادث) is an example of which type of security approach?<br><span dir="rtl">تطبيق "خطة الاستجابة للحوادث" هو مثال على أي نوع من المقاربات الأمنية؟</span>',
+    options:['A. Proactive Security — الأمن الاستباقي','B. Reactive Security — الأمن التفاعلي','C. Zero Trust Security — أمن الثقة الصفرية','D. Blockchain Security — أمن البلوكتشين'],
+    correct:1, why:`✅ الجواب <b>B – Reactive Security (الأمن التفاعلي)</b>. خطط الاستجابة للحوادث (Incident Response Plans) والتعافي من الكوارث (Disaster Recovery) هي إجراءات تفاعلية لأنها تُطبَّق <b>بعد</b> وقوع الحادثة الأمنية. في المقابل، مراقبة AI ونموذج Zero Trust هي إجراءات استباقية (Proactive) لأنها تهدف لمنع الحوادث قبل وقوعها.`},
+    {type:'mcq', q:'Which AI-driven security platforms are specifically named in Chapter 9 as key tools for the future?<br><span dir="rtl">أي منصات أمن مدفوعة بالذكاء الاصطناعي ذُكرت بالاسم في الفصل 9 كأدوات مستقبلية رئيسية؟</span>',
+    options:['A. Splunk and IBM QRadar','B. McAfee and Kaspersky','C. Darktrace and CrowdStrike','D. Palo Alto and Fortinet'],
+    correct:2, why:`✅ الجواب <b>C – Darktrace and CrowdStrike</b>. هذان الاسمان مذكوران صراحةً في الشابتر: "AI-driven security platforms like Darktrace and CrowdStrike". الخيارات الأخرى هي أدوات أمن حقيقية لكنها لم تُذكر في الشابتر.`},
+    {type:'essay', q:'Discuss the key takeaways from Chapter 9 regarding emerging trends in database security. Include the role of AI, blockchain, and post-quantum cryptography, and mention the challenges organizations face.<br><span dir="rtl">ناقش أبرز الاستنتاجات من الفصل 9 حول الاتجاهات الناشئة في أمن قواعد البيانات. اذكر دور الذكاء الاصطناعي والبلوكتشين والتشفير ما بعد الكمومي، والتحديات التي تواجهها المؤسسات.</span>',
+    model:`<p>يُقدم الفصل 9 رؤية شاملة لمستقبل أمن قواعد البيانات من خلال عدة محاور:</p>
+<p><b>1. الاتجاهات الناشئة الرئيسية:</b></p>
+<ul>
+<li><b>الذكاء الاصطناعي (AI/ML):</b> يُستخدم للكشف الفوري عن التهديدات عبر اكتشاف الشذوذ (Anomaly Detection) والاستجابة الآلية، مثل رصد هجمات SQL Injection.</li>
+<li><b>البلوكتشين (Blockchain):</b> يوفر سجلات معاملات غير قابلة للتغيير (Immutable) ولا مركزية (Decentralized)، مثالية لتأمين سجلات التدقيق في الأنظمة المالية.</li>
+<li><b>التشفير ما بعد الكمومي (Post-Quantum Cryptography):</b> يُعالج تهديد الحواسيب الكمومية لكسر التشفير التقليدي، ومن أبرز حلوله Lattice-Based Cryptography.</li>
+<li><b>الثقة الصفرية (Zero Trust Architecture):</b> مبدأ "لا تثق أبداً، تحقق دائماً" - كل وصول يُتحقق منه بغض النظر عن موقع المستخدم.</li>
+</ul>
+<p><b>2. التحديات:</b> التكاليف الحسابية المرتفعة، تعقيد دمج AI/ML في الأنظمة القائمة، شح الخبرات في التشفير الآمن كمياً.</p>
+<p><b>3. التوجه المستقبلي:</b> الجمع بين الإجراءات الاستباقية (مراقبة AI، Zero Trust) والتفاعلية (خطط استجابة، تعافٍ من كوارث)، مع الالتزام بالاعتبارات الأخلاقية في استخدام AI.</p>`}
+  ]
+}
+];
+
+/* ============================================================
+   DATA — CHAPTER 10
+   ============================================================ */
+const ch10Data = [
+{
+  id:'c10t1', num:1,
+  enTitle:'Importance of Data Privacy Regulations',
+  arTitle:'أهمية لوائح خصوصية البيانات',
+  original:`<p><strong>Why data privacy regulations are important:</strong></p>
+<ol>
+<li>Protect individuals' personal and sensitive information.</li>
+<li>Prevent data misuse and breaches.</li>
+<li>Build trust between organizations and customers.</li>
+</ol>`,
+  translation:`<ol>
+<li>حماية المعلومات الشخصية والحساسة للأفراد.</li>
+<li>منع إساءة استخدام البيانات والانتهاكات.</li>
+<li>بناء الثقة بين المؤسسات والعملاء.</li>
+</ol>`,
+  explanation:`<p>هذه الشريحة تجيب عن: <b>لماذا نحتاج أصلاً لقوانين تحمي الخصوصية؟</b></p>
+<p><b>السبب الأول – الحماية الشخصية:</b> كل شخص له بيانات شخصية وحساسة (اسم، رقم هوية، معلومات صحية، بيانات بنكية). بدون لوائح، يمكن لأي شركة جمعها وبيعها بلا ضوابط.</p>
+<p><b>السبب الثاني – منع الانتهاكات:</b> بدون قوانين صارمة، قد تُهمل الشركات أمن بياناتها مما يُعرّض ملايين العملاء لسرقة الهوية والاحتيال. اللوائح تُلزم الشركات بتطبيق معايير أمنية.</p>
+<p><b>السبب الثالث – بناء الثقة:</b> عندما يعلم العميل أن بياناته محمية بقانون، يزداد ثقة في التعامل مع الشركة. هذا يُحسّن العلاقة التجارية ويزيد من الولاء للعلامة التجارية.</p>`,
+  questions:[
+    {type:'tf', q:'Data privacy regulations are only important for large corporations and have no relevance to small businesses.<br><span dir="rtl">لوائح خصوصية البيانات مهمة فقط للشركات الكبيرة وليس لها صلة بالشركات الصغيرة.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — لوائح خصوصية البيانات مثل GDPR وCCPA وHIPAA تنطبق على <b>أي مؤسسة</b> تجمع أو تعالج البيانات الشخصية بغض النظر عن حجمها. المبادئ الثلاثة المذكورة (حماية الأفراد، منع الانتهاكات، بناء الثقة) تنطبق على الجميع.`},
+    {type:'mcq', q:'Which of the following BEST explains why data privacy regulations help build organizational trust?<br><span dir="rtl">أيٌّ مما يلي يشرح <b>بشكل أفضل</b> كيف تساعد لوائح خصوصية البيانات في بناء الثقة المؤسسية؟</span>',
+    options:['A. They eliminate all cybersecurity threats. (تُلغي جميع التهديدات السيبرانية.)','B. They guarantee higher profits for companies. (تضمن أرباحاً أعلى للشركات.)','C. They assure customers that their personal data is protected by law. (تُطمئن العملاء بأن بياناتهم الشخصية محمية بموجب القانون.)','D. They prevent companies from collecting any data at all. (تمنع الشركات من جمع أي بيانات إطلاقاً.)'],
+    correct:2, why:`✅ الجواب <b>C</b> — اللوائح تُطمئن العملاء أن بياناتهم الشخصية محمية قانونياً، مما يُحسّن الثقة بين المؤسسات والعملاء. الخيارات الأخرى مبالغ فيها: اللوائح لا تُلغي كل التهديدات ولا تمنع جمع البيانات كلياً، وهي ليست ضماناً للأرباح.`}
+  ]
+},
+{
+  id:'c10t2', num:2,
+  enTitle:'Overview of Key Regulations: GDPR, CCPA, HIPAA',
+  arTitle:'نظرة عامة على اللوائح الرئيسية: GDPR و CCPA و HIPAA',
+  original:`<ol>
+<li><strong>GDPR (General Data Protection Regulation):</strong> Applicable in the EU, focuses on user consent, data minimization, and breach notification.</li>
+<li><strong>CCPA (California Consumer Privacy Act):</strong> Empowers Californians to control their personal data.</li>
+<li><strong>HIPAA (Health Insurance Portability and Accountability Act):</strong> Regulates health data protection in the U.S.</li>
+</ol>`,
+  translation:`<ol>
+<li><strong>GDPR (اللائحة العامة لحماية البيانات / General Data Protection Regulation):</strong> تُطبَّق في الاتحاد الأوروبي، تركّز على موافقة المستخدم (User Consent)، تقليل البيانات (Data Minimization)، والإشعار بالاختراقات (Breach Notification).</li>
+<li><strong>CCPA (قانون خصوصية المستهلك بكاليفورنيا / California Consumer Privacy Act):</strong> يُمكّن سكان كاليفورنيا من التحكم في بياناتهم الشخصية.</li>
+<li><strong>HIPAA (قانون التأمين الصحي وقابليته للنقل والمساءلة / Health Insurance Portability and Accountability Act):</strong> ينظّم حماية البيانات الصحية في الولايات المتحدة.</li>
+</ol>`,
+  explanation:`<p>هذه هي الركيزة الأساسية للفصل 10 — <b>احفظ هذه اللوائح الثلاث جيداً!</b></p>
+<p><b>GDPR:</b> القانون الأوروبي لحماية البيانات، الأكثر تأثيراً عالمياً. ثلاثة محاور: 1) موافقة المستخدم قبل جمع بياناته 2) جمع الحد الأدنى من البيانات الضرورية فقط 3) الإشعار الإلزامي عند وقوع اختراق.</p>
+<p><b>CCPA:</b> القانون الكاليفورني الأمريكي. أعطى سكان كاليفورنيا حقوقاً خاصة مثل معرفة ما يُجمع عنهم، طلب حذفه، ومنع بيعه.</p>
+<p><b>HIPAA:</b> القانون الأمريكي المتعلق تحديداً ببيانات الرعاية الصحية (مستشفيات، عيادات، شركات تأمين صحي). يُلزم بتشفير السجلات الصحية وتوثيق الوصول إليها.</p>
+<p><b>نقطة مهمة:</b> كل لائحة منهن لها نطاق جغرافي/قطاعي مختلف، لكنها جميعاً تهدف لحماية البيانات الشخصية.</p>`,
+  questions:[
+    {type:'mcq', q:'Which regulation specifically focuses on protecting health data in the United States?<br><span dir="rtl">أي لائحة تتمحور تحديداً حول حماية البيانات الصحية في الولايات المتحدة؟</span>',
+    options:['A. GDPR','B. CCPA','C. HIPAA','D. ISO 27001'],
+    correct:2, why:`✅ الجواب <b>C – HIPAA</b>. HIPAA هو اختصار لـ "Health Insurance Portability and Accountability Act" وهو المنظّم المختص ببيانات الصحة في الولايات المتحدة. GDPR أوروبي وعام، CCPA كاليفورني وعام أيضاً.`},
+    {type:'mcq', q:'GDPR (اللائحة العامة لحماية البيانات) focuses on which THREE key principles? (اختر الجمع الصحيح)<br><span dir="rtl">تركز GDPR على أي الثلاثة مبادئ الرئيسية؟</span>',
+    options:['A. User consent, data minimization, breach notification (موافقة المستخدم، تقليل البيانات، الإشعار بالاختراقات)','B. Encryption, opt-out, access logs (التشفير، الانسحاب، سجلات الوصول)','C. Health data, financial records, audit trails (بيانات الصحة، السجلات المالية، سجلات التدقيق)','D. Quantum resistance, AI monitoring, blockchain (مقاومة الكم، مراقبة AI، بلوكتشين)'],
+    correct:0, why:`✅ الجواب <b>A</b> — هذه المبادئ الثلاثة مذكورة صراحةً في الشابتر لـ GDPR: User Consent (موافقة المستخدم) + Data Minimization (تقليل البيانات) + Breach Notification (الإشعار بالاختراقات). الخيارات الأخرى تخلط بين مفاهيم مختلفة أو تُشير لـ HIPAA وCCPA.`},
+    {type:'essay', q:'Compare and contrast GDPR, CCPA, and HIPAA in terms of their scope, main focus, and geographic applicability.<br><span dir="rtl">قارن بين GDPR وCCPA وHIPAA من حيث النطاق والتركيز الأساسي والتطبيق الجغرافي.</span>',
+    model:`<p><b>GDPR (اللائحة العامة لحماية البيانات):</b></p>
+<ul><li>النطاق الجغرافي: الاتحاد الأوروبي (EU)</li><li>التركيز الأساسي: موافقة المستخدم (User Consent)، تقليل البيانات (Data Minimization)، الإشعار بالاختراقات (Breach Notification)</li><li>الغرامة: حتى €20 مليون أو 4% من الإيرادات العالمية</li></ul>
+<p><b>CCPA (قانون خصوصية المستهلك بكاليفورنيا):</b></p>
+<ul><li>النطاق الجغرافي: ولاية كاليفورنيا، الولايات المتحدة</li><li>التركيز الأساسي: تمكين المستهلكين من التحكم في بياناتهم، بما فيها حق "عدم البيع" (Opt-Out)</li><li>الغرامة: حتى $7,500 لكل مخالفة</li></ul>
+<p><b>HIPAA (قانون التأمين الصحي والمساءلة):</b></p>
+<ul><li>النطاق: قطاع الرعاية الصحية في الولايات المتحدة</li><li>التركيز الأساسي: تشفير وحماية السجلات الصحية الحساسة، وتوثيق الوصول إليها</li><li>الغرامة: من $100 إلى $50,000 لكل مخالفة</li></ul>
+<p><b>أوجه التشابه:</b> جميعها تهدف لحماية البيانات الشخصية، ومنع انتهاكها، وبناء الثقة بين المؤسسات والأفراد.</p>`}
+  ]
+},
+{
+  id:'c10t3', num:3,
+  enTitle:'GDPR Compliance in Database Security',
+  arTitle:'الامتثال لـ GDPR في أمن قواعد البيانات',
+  original:`<ul>
+<li><strong>Right to Access:</strong> Users can request their stored data.<br>
+<code>SELECT * FROM Users WHERE UserID = '12345';</code></li>
+<li><strong>Right to Erasure:</strong> Users can request their data to be deleted.<br>
+<code>DELETE FROM Users WHERE UserID = '12345';</code></li>
+</ul>`,
+  translation:`<ul>
+<li><strong>الحق في الوصول (Right to Access):</strong> يمكن للمستخدمين طلب بياناتهم المخزّنة.<br>
+<code>SELECT * FROM Users WHERE UserID = '12345';</code></li>
+<li><strong>الحق في المحو (Right to Erasure) - "الحق في النسيان":</strong> يمكن للمستخدمين طلب حذف بياناتهم.<br>
+<code>DELETE FROM Users WHERE UserID = '12345';</code></li>
+</ul>`,
+  explanation:`<p>GDPR يُعطي المستخدمين عدة حقوق قانونية تجاه بياناتهم. أهم حقّين مع أوامر SQL المقابلة:</p>
+<p><b>الحق في الوصول (Right to Access):</b> إذا طلب مستخدم معرفة ما تعرفه الشركة عنه، يجب تزويده بنسخة من بياناته. يُنفَّذ بـ:
+<pre class="sql">SELECT * FROM Users WHERE UserID = '12345';</pre>
+هذا الأمر يسترجع جميع البيانات المخزّنة للمستخدم ذي الرقم 12345.</p>
+<p><b>الحق في المحو (Right to Erasure) — يُعرف أيضاً بـ "الحق في النسيان (Right to be Forgotten)":</b> إذا طلب المستخدم حذف بياناته، يجب الامتثال. يُنفَّذ بـ:
+<pre class="sql">DELETE FROM Users WHERE UserID = '12345';</pre>
+هذا الأمر يحذف بيانات المستخدم من قاعدة البيانات.</p>
+<p><b>ملاحظة مهمة للاختبار:</b> <span class="en-term">Right to Access → SELECT</span> | <span class="en-term">Right to Erasure → DELETE</span></p>`,
+  questions:[
+    {type:'mcq', q:'A user submits a GDPR "Right to Erasure" request. Which SQL command should be executed?<br><span dir="rtl">أرسل مستخدم طلب "الحق في المحو" بموجب GDPR. أي أمر SQL يجب تنفيذه؟</span>',
+    options:['A. SELECT * FROM Users WHERE UserID = \'12345\';','B. UPDATE Users SET Active = FALSE WHERE UserID = \'12345\';','C. DELETE FROM Users WHERE UserID = \'12345\';','D. DROP TABLE Users;'],
+    correct:2, why:`✅ الجواب <b>C – DELETE FROM Users WHERE UserID = '12345';</b>. GDPR "Right to Erasure" (الحق في المحو) = حذف بيانات المستخدم = DELETE. الخيار A يسترجع البيانات (Right to Access)، الخيار B يُعطّل الحساب فقط دون حذف البيانات، والخيار D يحذف الجدول كاملاً (خطير جداً وغير صحيح).`},
+    {type:'tf', q:'According to GDPR, the "Right to Access" means a user can request to have ALL their data permanently deleted from the company\'s database.<br><span dir="rtl">وفق GDPR، "الحق في الوصول" يعني أن المستخدم يمكنه طلب حذف جميع بياناته نهائياً من قاعدة بيانات الشركة.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — هذا الوصف هو تعريف "الحق في المحو" (Right to Erasure) وليس "الحق في الوصول" (Right to Access). الحق في الوصول يعني أن المستخدم يحق له <b>الاطلاع على ما هو مخزن عنه</b> (يُنفَّذ بـ SELECT). أما الحذف فهو الحق في المحو (يُنفَّذ بـ DELETE). الفرق بين المفهومين مهم جداً في GDPR.`},
+    {type:'essay', q:'Explain the two GDPR data rights discussed in Chapter 10, including the corresponding SQL commands used to implement each right.<br><span dir="rtl">اشرح حقَّي البيانات الخاصَّين بـ GDPR المذكورَين في الفصل 10، بما في ذلك أوامر SQL المقابلة لتطبيق كل منهما.</span>',
+    model:`<p>تمنح GDPR المستخدمين حقَّين رئيسيَّين مُنفَّذَين في قواعد البيانات:</p>
+<p><b>1. الحق في الوصول (Right to Access):</b> يحق للمستخدم طلب عرض جميع بياناته الشخصية المخزّنة لدى الشركة. يُنفَّذ بأمر SQL:</p>
+<pre class="sql">SELECT * FROM Users WHERE UserID = '12345';</pre>
+<p>هذا الأمر يسترجع جميع البيانات المرتبطة بالمستخدم ذي المعرّف 12345.</p>
+<p><b>2. الحق في المحو (Right to Erasure — يُعرف أيضاً بـ "Right to be Forgotten" أي الحق في النسيان):</b> يحق للمستخدم طلب حذف جميع بياناته بشكل دائم. يُنفَّذ بأمر SQL:</p>
+<pre class="sql">DELETE FROM Users WHERE UserID = '12345';</pre>
+<p>هذا الأمر يحذف سجل المستخدم من قاعدة البيانات نهائياً.</p>
+<p><b>ملخص للحفظ:</b> الحق في الوصول = SELECT (عرض) | الحق في المحو = DELETE (حذف).</p>`}
+  ]
+},
+{
+  id:'c10t4', num:4,
+  enTitle:'CCPA Compliance in Database Security',
+  arTitle:'الامتثال لـ CCPA في أمن قواعد البيانات',
+  original:`<ol>
+<li>Provide data transparency and enable users to opt-out of data sharing.</li>
+<li>SQL Example: Mark data as "Do Not Sell."<br>
+<code>UPDATE Users SET OptOut = TRUE WHERE UserID = '12345';</code></li>
+</ol>`,
+  translation:`<ol>
+<li>توفير شفافية البيانات وتمكين المستخدمين من الانسحاب من مشاركة البيانات (Opt-Out).</li>
+<li>مثال SQL: تمييز البيانات بـ "لا تُباع" (Do Not Sell).<br>
+<code>UPDATE Users SET OptOut = TRUE WHERE UserID = '12345';</code></li>
+</ol>`,
+  explanation:`<p>CCPA (قانون خصوصية المستهلك بكاليفورنيا) يُركّز على حق المستهلك في التحكم الفعلي في بياناته، خاصةً فيما يتعلق ببيعها للأطراف الثالثة.</p>
+<p><b>Opt-Out (الانسحاب):</b> يحق للمستخدم طلب عدم بيع بياناته لأي طرف ثالث. الشركة يجب أن توفر هذا الخيار بوضوح وتحترمه.</p>
+<p><b>التطبيق SQL:</b>
+<pre class="sql">UPDATE Users SET OptOut = TRUE WHERE UserID = '12345';</pre>
+هذا الأمر يُحدّث سجل المستخدم ليُشير إلى أنه طلب عدم بيع بياناته (OptOut = TRUE). في ما بعد، أي عملية بيع بيانات يجب أن تستثني هذا المستخدم.</p>
+<p><b>الفرق الجوهري عن GDPR:</b></p>
+<ul>
+<li>GDPR → المستخدم يطلب حذف بياناته كلياً (DELETE)</li>
+<li>CCPA → المستخدم يطلب عدم <b>بيع</b> بياناته (UPDATE OptOut)</li>
+</ul>
+<p>البيانات لا تزال عند الشركة لكنها لن تُباع.</p>`,
+  questions:[
+    {type:'mcq', q:'Under CCPA, a user exercises their "Do Not Sell My Data" right. Which SQL command best implements this?<br><span dir="rtl">في إطار CCPA، يمارس مستخدم حقه في "عدم بيع بياناتي". أي أمر SQL ينفّذ هذا بشكل أمثل؟</span>',
+    options:['A. DELETE FROM Users WHERE UserID = \'12345\';','B. SELECT * FROM Users WHERE UserID = \'12345\';','C. UPDATE Users SET OptOut = TRUE WHERE UserID = \'12345\';','D. DROP USER \'12345\';'],
+    correct:2, why:`✅ الجواب <b>C – UPDATE Users SET OptOut = TRUE WHERE UserID = '12345';</b>. CCPA "Do Not Sell" (لا تُباع) = تحديث سجل المستخدم ليشمل علامة Opt-Out = UPDATE. الخيار A يحذف المستخدم كلياً (GDPR Erasure)، الخيار B يعرض البيانات (GDPR Access)، والخيار D غير ملائم وخطر.`},
+    {type:'tf', q:'CCPA "Opt-Out" means the user\'s data is permanently deleted from the company\'s database.<br><span dir="rtl">"الانسحاب" في CCPA يعني أن بيانات المستخدم تُحذف نهائياً من قاعدة بيانات الشركة.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — "Opt-Out" في CCPA لا يعني الحذف. بل يعني أن الشركة <b>لن تبيع</b> بيانات المستخدم لأطراف ثالثة (Do Not Sell). البيانات لا تزال موجودة في قاعدة البيانات لكنها مُعلَّمة بـ OptOut = TRUE. الحذف الفعلي ينتمي لـ GDPR "Right to Erasure".`}
+  ]
+},
+{
+  id:'c10t5', num:5,
+  enTitle:'HIPAA Compliance in Database Security',
+  arTitle:'الامتثال لـ HIPAA في أمن قواعد البيانات',
+  original:`<ol>
+<li><strong>Data Encryption:</strong> Encrypt sensitive health records.<br>
+<code>SELECT AES_ENCRYPT('PatientInfo', 'Key123') AS EncryptedData;</code></li>
+<li><strong>Access Logs:</strong> Track access to sensitive data.</li>
+</ol>`,
+  translation:`<ol>
+<li><strong>تشفير البيانات (Data Encryption):</strong> تشفير السجلات الصحية الحساسة.<br>
+<code>SELECT AES_ENCRYPT('PatientInfo', 'Key123') AS EncryptedData;</code></li>
+<li><strong>سجلات الوصول (Access Logs):</strong> تتبع الوصول للبيانات الحساسة.</li>
+</ol>`,
+  explanation:`<p>HIPAA يُطبَّق على كل من يتعامل مع البيانات الصحية: المستشفيات، العيادات، شركات التأمين الصحي، وغيرها.</p>
+<p><b>المتطلب الأول – التشفير (Data Encryption):</b> بيانات المرضى يجب تشفيرها. يُستخدم في SQL دالة AES_ENCRYPT:
+<pre class="sql">SELECT AES_ENCRYPT('PatientInfo', 'Key123') AS EncryptedData;</pre>
+هذا الأمر يُشفّر البيانات النصية 'PatientInfo' باستخدام المفتاح 'Key123' وخوارزمية AES (Advanced Encryption Standard / معيار التشفير المتقدم). النتيجة المُخزَّنة هي نص مشفّر غير مقروء بدون المفتاح.</p>
+<p><b>المتطلب الثاني – سجلات الوصول (Access Logs):</b> يجب توثيق وتسجيل كل من يصل للسجلات الصحية الحساسة، متى وصل، وماذا فعل. هذا يتيح المراجعة والتدقيق ويُثبط الوصول غير المصرّح به.</p>
+<p><b>الفرق عن GDPR وCCPA:</b> HIPAA قطاعي (صحة فقط) وأكثر تفصيلاً تقنياً في متطلبات التشفير والتوثيق.</p>`,
+  questions:[
+    {type:'mcq', q:'A hospital database needs to encrypt patient records according to HIPAA. Which SQL function should be used?<br><span dir="rtl">يحتاج قاموس بيانات المستشفى إلى تشفير سجلات المرضى وفق HIPAA. أي دالة SQL يجب استخدامها؟</span>',
+    options:['A. AES_DECRYPT() — فك التشفير','B. AES_ENCRYPT() — التشفير','C. CONCAT() — الدمج','D. MD5() — التجزئة'],
+    correct:1, why:`✅ الجواب <b>B – AES_ENCRYPT()</b>. هذه الدالة المذكورة صراحةً في الشابتر هي المستخدمة لتشفير السجلات الصحية الحساسة بموجب متطلبات HIPAA. AES_DECRYPT هي عكسها (فك التشفير)، CONCAT تدمج النصوص فقط، وMD5 دالة تجزئة أحادية الاتجاه غير مناسبة للتشفير القابل للعكس.`},
+    {type:'tf', q:'HIPAA requires that access to sensitive health data be tracked and logged.<br><span dir="rtl">يتطلب HIPAA تتبع وتسجيل الوصول إلى البيانات الصحية الحساسة.</span>',
+    options:['صح (True)','خطأ (False)'],correct:0,
+    why:`✅ <b>صح</b> — هذا المتطلب مذكور صراحةً في الشابتر: "Access Logs: Track access to sensitive data" (سجلات الوصول: تتبع الوصول للبيانات الحساسة). توثيق كل وصول هو متطلب HIPAA أساسي يضمن المساءلة ويُثبّط الوصول غير المصرّح به.`}
+  ]
+},
+{
+  id:'c10t6', num:6,
+  enTitle:'Data Anonymization Techniques',
+  arTitle:'تقنيات إخفاء هوية البيانات (إقناع البيانات)',
+  original:`<ol>
+<li>Masking sensitive data during processing.</li>
+<li>SQL Example:<br>
+<code>UPDATE Users SET PhoneNumber = CONCAT(LEFT(PhoneNumber, 3), 'XXX-XXXX');</code></li>
+</ol>`,
+  translation:`<ol>
+<li>إخفاء البيانات الحساسة أثناء المعالجة (Data Masking).</li>
+<li>مثال SQL:<br>
+<code>UPDATE Users SET PhoneNumber = CONCAT(LEFT(PhoneNumber, 3), 'XXX-XXXX');</code></li>
+</ol>`,
+  explanation:`<p>إخفاء هوية البيانات <span class="en-term">(Data Anonymization)</span> أو إقناعها <span class="en-term">(Masking)</span> يُستخدم لحماية البيانات الحساسة عندما لا يكون الكشف الكامل ضرورياً.</p>
+<p><b>الهدف:</b> أحياناً تحتاج لمعالجة البيانات أو مشاركتها (مثلاً مع فريق تحليلات) لكنك لا تريد كشف القيمة الكاملة للبيانات الحساسة. الحل: إخفاء الجزء الحساس مع إبقاء الجزء غير الحساس مرئياً.</p>
+<p><b>مثال SQL من الشابتر:</b>
+<pre class="sql">UPDATE Users SET PhoneNumber = CONCAT(LEFT(PhoneNumber, 3), 'XXX-XXXX');</pre>
+<b>شرح الأمر:</b>
+<ul>
+<li><code>LEFT(PhoneNumber, 3)</code> → يأخذ أول 3 أحرف من رقم الهاتف (مثلاً "055")</li>
+<li><code>CONCAT(..., 'XXX-XXXX')</code> → يُضيف "XXX-XXXX" بعدها</li>
+<li>النتيجة: "055XXX-XXXX" — رقم الهاتف أُخفي جزئياً</li>
+</ul>
+</p>
+<p><b>الاستخدامات الشائعة:</b> عرض معلومات المستخدم في واجهة الدعم الفني (لا يرى الموظف الرقم الكامل)، الاختبار البرمجي باستخدام بيانات حقيقية مُقنَّعة.</p>`,
+  questions:[
+    {type:'mcq', q:'What does the following SQL command achieve? <code>UPDATE Users SET PhoneNumber = CONCAT(LEFT(PhoneNumber,3), \'XXX-XXXX\');</code><br><span dir="rtl">ماذا يُحقق أمر SQL التالي؟</span>',
+    options:['A. Deletes user phone numbers from the database. (يحذف أرقام هواتف المستخدمين من قاعدة البيانات.)','B. Encrypts phone numbers using AES. (يُشفّر أرقام الهواتف باستخدام AES.)','C. Partially masks phone numbers by replacing most digits with \'XXX-XXXX\'. (يُخفي أرقام الهواتف جزئياً بالاستعاضة عن معظم الأرقام بـ XXX-XXXX.)','D. Adds new phone numbers for all users. (يُضيف أرقام هواتف جديدة لجميع المستخدمين.)'],
+    correct:2, why:`✅ الجواب <b>C</b> — هذا الأمر يُنفّذ "Data Masking" (إخفاء البيانات). يبقي أول 3 أحرف من رقم الهاتف ويستبدل الباقي بـ 'XXX-XXXX'. لا يحذف البيانات (A) ولا يُشفّرها بـAES (B) ولا يُضيف أرقاماً جديدة (D).`},
+    {type:'tf', q:'Data anonymization (masking) completely eliminates all sensitive data and is equivalent to deleting it.<br><span dir="rtl">إخفاء هوية البيانات (Masking) يُلغي البيانات الحساسة بالكامل ويُعادل حذفها.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — الإخفاء (Masking) لا يحذف البيانات بل يُخفي جزءاً منها فقط. السجل لا يزال موجوداً في قاعدة البيانات لكن جزء البيانات الحساس يُستبدل بقيمة مُقنَّعة (مثل XXX-XXXX). الحذف الكامل هو عملية منفصلة (DELETE) تُستخدم للـ "Right to Erasure" في GDPR.`}
+  ]
+},
+{
+  id:'c10t7', num:7,
+  enTitle:'SQL for Auditing and Monitoring',
+  arTitle:'استخدام SQL للتدقيق والمراقبة',
+  original:`<ol>
+<li>Enable logs to track user activity:<br>
+<code>SET GLOBAL general_log = 'ON';</code></li>
+<li>Query audit data:<br>
+<code>SELECT * FROM mysql.general_log WHERE User_Host LIKE '%admin%';</code></li>
+</ol>`,
+  translation:`<ol>
+<li>تفعيل السجلات لتتبع نشاط المستخدمين:<br>
+<code>SET GLOBAL general_log = 'ON';</code></li>
+<li>الاستعلام عن بيانات التدقيق:<br>
+<code>SELECT * FROM mysql.general_log WHERE User_Host LIKE '%admin%';</code></li>
+</ol>`,
+  explanation:`<p>التدقيق والمراقبة <span class="en-term">(Auditing and Monitoring)</span> هي الطريقة التي تتبّع بها من فعل ماذا في قاعدة البيانات — وهو متطلب أساسي في HIPAA وGDPR والامتثال العام.</p>
+<p><b>الأمر الأول – تفعيل السجل:</b>
+<pre class="sql">SET GLOBAL general_log = 'ON';</pre>
+هذا الأمر يُشغّل سجل MySQL العام (<span class="en-term">General Log</span>). بعد تفعيله، يُسجَّل كل استعلام SQL يُنفَّذ على قاعدة البيانات. هذا السجل مهم للمراقبة الأمنية والامتثال.</p>
+<p><b>الأمر الثاني – الاستعلام عن السجل:</b>
+<pre class="sql">SELECT * FROM mysql.general_log WHERE User_Host LIKE '%admin%';</pre>
+هذا الأمر يسترجع جميع الأنشطة من المستخدمين الذين يحتوي مضيفهم على "admin" في اسمه. مفيد للتحقيق في أنشطة المشرفين.
+<ul>
+<li><code>mysql.general_log</code> — جدول سجل MySQL المدمج</li>
+<li><code>LIKE '%admin%'</code> — يبحث عن أي قيمة تحتوي على "admin"</li>
+</ul>
+</p>`,
+  questions:[
+    {type:'mcq', q:`What is the purpose of the SQL command: <code>SET GLOBAL general_log = 'ON';</code><br><span dir="rtl">ما الغرض من أمر SQL التالي: <code>SET GLOBAL general_log = 'ON';</code></span>`,
+    options:['A. Encrypt all database queries. (تشفير جميع استعلامات قاعدة البيانات.)','B. Delete old audit logs. (حذف سجلات التدقيق القديمة.)','C. Enable logging to track all SQL queries executed on the database. (تفعيل التسجيل لتتبع جميع استعلامات SQL المنفّذة على قاعدة البيانات.)','D. Grant admin privileges to all users. (منح امتيازات المشرف لجميع المستخدمين.)'],
+    correct:2, why:`✅ الجواب <b>C</b> — <code>SET GLOBAL general_log = 'ON';</code> يُفعّل سجل MySQL العام الذي يُوثّق كل استعلام SQL يُنفَّذ. هذا أساسي للتدقيق والمراقبة الأمنية وإثبات الامتثال للوائح مثل HIPAA.`},
+    {type:'mcq', q:`The SQL query <code>SELECT * FROM mysql.general_log WHERE User_Host LIKE '%admin%';</code> is used to:<br><span dir="rtl">يُستخدم استعلام SQL التالي من أجل: <code>SELECT * FROM mysql.general_log WHERE User_Host LIKE '%admin%';</code></span>`,
+    options:['A. Add new admin users — إضافة مستخدمين مشرفين جدد','B. Delete admin activity logs — حذف سجلات نشاط المشرف','C. Retrieve audit log entries related to admin users — استرجاع مدخلات سجل التدقيق المتعلقة بمستخدمي الـ admin','D. Encrypt admin passwords — تشفير كلمات مرور المشرفين'],
+    correct:2, why:`✅ الجواب <b>C</b> — هذا الاستعلام يسترجع (SELECT) جميع المدخلات من جدول سجل MySQL (<code>mysql.general_log</code>) التي تتعلق بمستخدمين يحتوي عنوانهم على "admin". يُستخدم للتدقيق في أنشطة المشرفين.`},
+    {type:'essay', q:'Describe how SQL can be used for database auditing and monitoring. Include specific commands from Chapter 10 and explain what each command does.<br><span dir="rtl">اشرح كيف يمكن استخدام SQL للتدقيق والمراقبة في قواعد البيانات. اذكر أوامر محددة من الفصل 10 واشرح ما يفعله كل أمر.</span>',
+    model:`<p>يُوفر SQL أدوات قوية للتدقيق والمراقبة <span class="en-term">(Auditing and Monitoring)</span>، وهو متطلب أساسي للامتثال للوائح مثل HIPAA.</p>
+<p><b>الخطوة 1 – تفعيل السجل (Enabling the Log):</b></p>
+<pre class="sql">SET GLOBAL general_log = 'ON';</pre>
+<p>هذا الأمر يُشغّل سجل MySQL العام الذي يُوثّق كل استعلام SQL يُنفَّذ على قاعدة البيانات. بدون هذا الأمر، لا يوجد توثيق للأنشطة.</p>
+<p><b>الخطوة 2 – الاستعلام عن السجل (Querying the Audit Log):</b></p>
+<pre class="sql">SELECT * FROM mysql.general_log WHERE User_Host LIKE '%admin%';</pre>
+<p>هذا الأمر يسترجع جميع الأنشطة المُسجَّلة للمستخدمين الذين يحمل مضيفهم اسم "admin". يُستخدم للتحقيق في الأنشطة الأمنية والتحقق من الامتثال.</p>
+<p><b>الأهمية:</b> هذه الأوامر تُتيح الشفافية (Transparency) وقابلية المحاسبة (Accountability) في الوصول للبيانات الحساسة، وهي متطلبات أساسية في لوائح كـ HIPAA وGDPR.</p>`}
+  ]
+},
+{
+  id:'c10t8', num:8,
+  enTitle:'Penalties for Non-Compliance',
+  arTitle:'عقوبات عدم الامتثال',
+  original:`<ol>
+<li>GDPR: Fines up to €20 million or 4% of annual turnover.</li>
+<li>CCPA: Fines up to $7,500 per violation.</li>
+<li>HIPAA: Fines range from $100 to $50,000 per violation.</li>
+</ol>`,
+  translation:`<ol>
+<li>GDPR: غرامات تصل إلى 20 مليون يورو أو 4% من الإيرادات السنوية (أيهما أكبر).</li>
+<li>CCPA: غرامات تصل إلى 7,500 دولار لكل مخالفة.</li>
+<li>HIPAA: غرامات تتراوح بين 100 و50,000 دولار لكل مخالفة.</li>
+</ol>`,
+  explanation:`<p>هذه الأرقام مهمة جداً للاختبار — احفظها بالترتيب!</p>
+<table style="width:100%;border-collapse:collapse;font-size:.93rem;">
+<tr style="background:var(--en-bg);"><th style="padding:8px;border:1px solid var(--line);">اللائحة</th><th style="padding:8px;border:1px solid var(--line);">الحد الأقصى للغرامة</th><th style="padding:8px;border:1px solid var(--line);">ملاحظة</th></tr>
+<tr><td style="padding:8px;border:1px solid var(--line);"><b>GDPR</b></td><td style="padding:8px;border:1px solid var(--line);">€20 مليون أو 4% من الإيرادات السنوية</td><td style="padding:8px;border:1px solid var(--line);">الأعلى من بين الثلاثة — على مستوى الشركة كاملاً</td></tr>
+<tr><td style="padding:8px;border:1px solid var(--line);"><b>CCPA</b></td><td style="padding:8px;border:1px solid var(--line);">$7,500 لكل مخالفة</td><td style="padding:8px;border:1px solid var(--line);">محدد لكل حالة/مخالفة منفردة</td></tr>
+<tr><td style="padding:8px;border:1px solid var(--line);"><b>HIPAA</b></td><td style="padding:8px;border:1px solid var(--line);">$100 - $50,000 لكل مخالفة</td><td style="padding:8px;border:1px solid var(--line);">نطاق واسع حسب درجة الإهمال</td></tr>
+</table>
+<p><b>مثال واقعي مذكور:</b> شركة تجزئة عالمية غُرّمت <b>€18 مليون</b> بسبب عدم كفاية آليات موافقة المستخدمين — نموذج لعقوبات GDPR الحقيقية.</p>
+<p><b>تذكّر:</b> هذه الغرامات تُثبت أن الامتثال ليس اختيارياً — التكلفة المالية لعدم الامتثال غالباً أكبر بكثير من تكلفة تطبيق متطلبات الأمن والخصوصية.</p>`,
+  questions:[
+    {type:'mcq', q:'A company violates GDPR on a large scale. What is the maximum possible fine?<br><span dir="rtl">انتهكت شركة GDPR على نطاق واسع. ما الحد الأقصى للغرامة المحتملة؟</span>',
+    options:['A. $7,500 per violation','B. $100 – $50,000 per violation','C. Up to €20 million or 4% of annual global turnover, whichever is higher (حتى 20 مليون يورو أو 4% من الإيرادات السنوية العالمية، أيهما أكبر)','D. Up to €5 million'],
+    correct:2, why:`✅ الجواب <b>C</b> — غرامة GDPR هي: حتى <b>€20 مليون أو 4% من الإيرادات السنوية العالمية، أيهما أعلى</b>. الخيار A هو غرامة CCPA، الخيار B هو نطاق غرامة HIPAA، والخيار D خاطئ في المبلغ.`},
+    {type:'mcq', q:'According to Chapter 10, what is the minimum fine per HIPAA violation?<br><span dir="rtl">وفق الفصل 10، ما الحد الأدنى للغرامة لكل مخالفة لـ HIPAA؟</span>',
+    options:['A. $0','B. $100','C. $7,500','D. $50,000'],
+    correct:1, why:`✅ الجواب <b>B – $100</b>. نطاق غرامة HIPAA المذكور في الشابتر هو من <b>$100 إلى $50,000</b> لكل مخالفة. الحد الأدنى هو $100 والحد الأقصى هو $50,000. $7,500 هو الحد الأقصى لـ CCPA وليس HIPAA.`},
+    {type:'essay', q:'A global e-commerce company collects personal data from EU customers without obtaining proper consent. What regulation applies, and what are the potential penalties? Reference the real-world example from Chapter 10.<br><span dir="rtl">شركة تجارة إلكترونية عالمية تجمع بيانات شخصية من عملاء الاتحاد الأوروبي دون الحصول على موافقة صحيحة. أي لائحة تنطبق وما العقوبات المحتملة؟ استشهد بالمثال الواقعي من الفصل 10.</span>',
+    model:`<p>اللائحة المنطبقة هي <b>GDPR (اللائحة العامة لحماية البيانات)</b> لأن الشركة تجمع بيانات من عملاء الاتحاد الأوروبي، وGDPR يُطبَّق على أي جهة تجمع بيانات المواطنين الأوروبيين بغض النظر عن موقع الشركة.</p>
+<p><b>المخالفة:</b> عدم الحصول على موافقة المستخدم (User Consent) وهو أحد المبادئ الأساسية لـ GDPR.</p>
+<p><b>العقوبات المحتملة:</b> غرامة تصل إلى <b>€20 مليون أو 4% من الإيرادات السنوية العالمية</b> (أيهما أعلى).</p>
+<p><b>المثال الواقعي من الفصل 10:</b> غُرّمت شركة تجزئة عالمية مبلغ <b>€18 مليون</b> بسبب "insufficient user consent mechanisms" — عدم كفاية آليات موافقة المستخدمين. الدرس: يجب دائماً الحصول على موافقة صريحة (Explicit Consent) قبل جمع أي بيانات.</p>`}
+  ]
+},
+{
+  id:'c10t9', num:9,
+  enTitle:'Implementing Data Protection Best Practices',
+  arTitle:'تطبيق أفضل ممارسات حماية البيانات',
+  original:`<ol>
+<li>Use encryption for sensitive data at rest and in transit.</li>
+<li>Regularly audit and update access control policies.</li>
+<li>Educate employees about data privacy regulations.</li>
+</ol>`,
+  translation:`<ol>
+<li>استخدام التشفير للبيانات الحساسة أثناء التخزين (At Rest) وأثناء النقل (In Transit).</li>
+<li>التدقيق الدوري في سياسات التحكم بالوصول وتحديثها بانتظام.</li>
+<li>تثقيف الموظفين حول لوائح خصوصية البيانات.</li>
+</ol>`,
+  explanation:`<p>هذه الممارسات الثلاث هي الإطار العملي الذي تحتاجه المؤسسة لضمان الامتثال الفعلي.</p>
+<p><b>الممارسة الأولى – التشفير في كل حالات البيانات:</b>
+<ul>
+<li><span class="en-term">At Rest</span> (أثناء التخزين) = البيانات محفوظة على القرص، مُشفَّرة بحيث لو سُرق القرص لا يقرأ أحد البيانات.</li>
+<li><span class="en-term">In Transit</span> (أثناء النقل) = البيانات أثناء إرسالها عبر الشبكة، مُشفَّرة (مثل HTTPS) بحيث لا يستطيع أحد اعتراضها وقراءتها.</li>
+</ul>
+</p>
+<p><b>الممارسة الثانية – مراجعة سياسات الوصول:</b> صلاحيات الموظفين تتغير مع الوقت (موظف جديد، ترقية، استقالة). مراجعة دورية تُزيل الصلاحيات الزائدة وتُقلّل مخاطر التهديد الداخلي <span class="en-term">(Insider Threats)</span>.</p>
+<p><b>الممارسة الثالثة – التثقيف:</b> كثير من الاختراقات تحدث بسبب أخطاء بشرية (موظف يُرسل ملف حساس عبر البريد غير المشفّر). تثقيف الموظفين يُقلل هذه الأخطاء ويُحسّن الثقافة الأمنية العامة.</p>`,
+  questions:[
+    {type:'mcq', q:'According to Chapter 10, which best practice involves protecting sensitive data both when stored on disk AND when transmitted over a network?<br><span dir="rtl">وفق الفصل 10، أي ممارسة فضلى تتعلق بحماية البيانات الحساسة أثناء تخزينها على القرص <b>وأيضاً</b> أثناء نقلها عبر الشبكة؟</span>',
+    options:['A. Regularly auditing access control policies (مراجعة سياسات التحكم بالوصول بانتظام)','B. Educating employees about data privacy (تثقيف الموظفين حول خصوصية البيانات)','C. Using encryption for sensitive data at rest and in transit (استخدام التشفير للبيانات الحساسة أثناء التخزين والنقل)','D. Implementing Zero Trust Architecture (تطبيق هيكلية الثقة الصفرية)'],
+    correct:2, why:`✅ الجواب <b>C</b> — "Use encryption for sensitive data at rest and in transit" هو الخيار الذي يشمل تحديداً حماية البيانات في الحالتين: التخزين (At Rest) والنقل (In Transit). الخيارات الأخرى ممارسات مهمة لكنها لا تُجيب على السؤال المحدد.`},
+    {type:'tf', q:'Educating employees about data privacy regulations is considered a key best practice for data protection under Chapter 10.<br><span dir="rtl">يُعدّ تثقيف الموظفين حول لوائح خصوصية البيانات من أفضل الممارسات الرئيسية لحماية البيانات وفق الفصل 10.</span>',
+    options:['صح (True)','خطأ (False)'],correct:0,
+    why:`✅ <b>صح</b> — هذا مذكور صراحةً كأحد أفضل الممارسات الثلاثة الرئيسية: "Educate employees about data privacy regulations." التثقيف يُقلّل الأخطاء البشرية التي تُعدّ من أكبر أسباب انتهاكات البيانات.`}
+  ]
+},
+{
+  id:'c10t10', num:10,
+  enTitle:'Challenges in Compliance — Proactive Compliance Strategies — Tools for Compliance',
+  arTitle:'تحديات الامتثال — استراتيجيات الامتثال الاستباقي — أدوات إدارة الامتثال',
+  original:`<p><strong>Challenges in Compliance:</strong></p>
+<ol>
+<li>High costs of implementing compliance measures.</li>
+<li>Evolving regulations require continuous updates.</li>
+<li>Balancing data utility with privacy requirements.</li>
+</ol>
+<p><strong>Proactive Compliance Strategies:</strong></p>
+<ol>
+<li>Data Minimization: Collect only necessary data.</li>
+<li>Breach Response Plans: Prepare incident management workflows.</li>
+<li>Automated Reporting: Use tools to generate compliance reports.</li>
+</ol>
+<p><strong>Tools for Compliance Management:</strong></p>
+<ol>
+<li>Open Source: Tools like MySQL Audit Plugin, Elasticsearch Auditbeat.</li>
+<li>Cloud Platforms: AWS RDS, Azure SQL compliance features.</li>
+<li>Third-Party Solutions: Privacy management software (e.g., OneTrust).</li>
+</ol>`,
+  translation:`<p><strong>تحديات الامتثال:</strong></p>
+<ol>
+<li>التكاليف المرتفعة لتطبيق إجراءات الامتثال.</li>
+<li>تطور اللوائح المستمر يتطلب تحديثات دائمة.</li>
+<li>الموازنة بين فائدة البيانات ومتطلبات الخصوصية.</li>
+</ol>
+<p><strong>استراتيجيات الامتثال الاستباقي:</strong></p>
+<ol>
+<li>تقليل البيانات (Data Minimization): جمع البيانات الضرورية فقط.</li>
+<li>خطط الاستجابة للاختراقات (Breach Response Plans): إعداد مسارات عمل لإدارة الحوادث.</li>
+<li>التقارير الآلية (Automated Reporting): استخدام الأدوات لإنتاج تقارير الامتثال.</li>
+</ol>
+<p><strong>أدوات إدارة الامتثال:</strong></p>
+<ol>
+<li>مفتوحة المصدر: أدوات مثل MySQL Audit Plugin وElasticsearch Auditbeat.</li>
+<li>منصات سحابية: AWS RDS وميزات الامتثال في Azure SQL.</li>
+<li>حلول خارجية: برامج إدارة الخصوصية (مثل OneTrust).</li>
+</ol>`,
+  explanation:`<p>هذه الشريحة تغطي ثلاثة محاور مهمة في نهاية الفصل 10:</p>
+<p><b>التحديات (3 تحديات للحفظ):</b> 1) التكلفة المرتفعة للتطبيق 2) اللوائح تتغير باستمرار فيجب التحديث المستمر 3) الموازنة الصعبة بين جعل البيانات مفيدة للأعمال وبين حماية خصوصيتها.</p>
+<p><b>الاستراتيجيات الاستباقية (3 استراتيجيات):</b>
+<ul>
+<li><span class="en-term">Data Minimization</span>: جمع الحد الأدنى من البيانات — إذا لم تجمعها أصلاً، لا حاجة لحمايتها.</li>
+<li><span class="en-term">Breach Response Plans</span>: التخطيط المسبق لكيفية الاستجابة إذا وقع اختراق.</li>
+<li><span class="en-term">Automated Reporting</span>: استخدام الأدوات لتوليد تقارير الامتثال تلقائياً بدل الإعداد اليدوي.</li>
+</ul>
+</p>
+<p><b>الأدوات (3 فئات - احفظ الأسماء المحددة):</b>
+<ul>
+<li>مفتوحة المصدر: <span class="en-term">MySQL Audit Plugin</span> + <span class="en-term">Elasticsearch Auditbeat</span></li>
+<li>سحابية: <span class="en-term">AWS RDS</span> + <span class="en-term">Azure SQL</span></li>
+<li>خارجية: <span class="en-term">OneTrust</span></li>
+</ul>
+</p>`,
+  questions:[
+    {type:'mcq', q:'Which of the following is listed in Chapter 10 as a challenge in achieving regulatory compliance?<br><span dir="rtl">أيٌّ مما يلي مُدرَج في الفصل 10 كتحدٍّ في تحقيق الامتثال التنظيمي؟</span>',
+    options:['A. Difficulty in training AI models (صعوبة تدريب نماذج الذكاء الاصطناعي)','B. Evolving regulations require continuous updates (تطور اللوائح يستلزم تحديثات مستمرة)','C. Lack of SQL support in modern databases (عدم دعم SQL في قواعد البيانات الحديثة)','D. Shortage of blockchain platforms (شح منصات البلوكتشين)'],
+    correct:1, why:`✅ الجواب <b>B</b> — "Evolving regulations require continuous updates" هو أحد التحديات الثلاثة المذكورة صراحةً في الفصل 10. التحديات الثلاثة هي: 1) التكاليف المرتفعة، 2) تطور اللوائح يستلزم تحديثات مستمرة، 3) الموازنة بين فائدة البيانات والخصوصية.`},
+    {type:'mcq', q:'According to Chapter 10, which specific third-party compliance management tool is mentioned?<br><span dir="rtl">وفق الفصل 10، أي أداة خارجية محددة لإدارة الامتثال ذُكرت؟</span>',
+    options:['A. Darktrace','B. CrowdStrike','C. OneTrust','D. Splunk'],
+    correct:2, why:`✅ الجواب <b>C – OneTrust</b>. ذُكر OneTrust صراحةً في الشابتر كمثال على "Privacy management software" (برامج إدارة الخصوصية) ضمن فئة الحلول الخارجية (Third-Party Solutions). Darktrace وCrowdStrike ذُكرا في الفصل 9 (AI security platforms)، وSplunk لم يُذكر.`},
+    {type:'essay', q:'What is "Data Minimization" as a proactive compliance strategy, and why is it considered effective? (Chapter 10)<br><span dir="rtl">ما هو "تقليل البيانات" (Data Minimization) كاستراتيجية امتثال استباقية، ولماذا يُعدّ فعّالاً؟ (الفصل 10)</span>',
+    model:`<p><b>Data Minimization (تقليل البيانات)</b> هي استراتيجية امتثال استباقية تُلزم المؤسسات بجمع <b>البيانات الضرورية فقط</b> لأغراض العمل المحددة، دون جمع بيانات زائدة أو غير ضرورية.</p>
+<p><b>لماذا هي فعّالة؟</b></p>
+<ul>
+<li><b>تقليل المخاطر (Risk Reduction):</b> البيانات التي لا تُجمَع أصلاً لا يمكن سرقتها أو اختراقها. كلما قلّت البيانات المجموعة، قلّت مساحة الهجوم.</li>
+<li><b>الامتثال للوائح:</b> GDPR تُطالب صراحةً بمبدأ Data Minimization — جمع الحد الأدنى من البيانات.</li>
+<li><b>توفير التكاليف:</b> بيانات أقل = تخزين أقل = تشفير أقل = تكاليف أقل.</li>
+<li><b>بناء الثقة:</b> المستخدمون يشعرون براحة أكبر مع المؤسسات التي لا تجمع بيانات غير ضرورية.</li>
+</ul>
+<p><b>مثال عملي:</b> بدلاً من جمع تاريخ الميلاد الكامل (يوم/شهر/سنة) لتأكيد أن المستخدم بالغ، يكفي جمع "هل أنت فوق 18 سنة؟ نعم/لا" — هذا هو تطبيق Data Minimization.</p>`}
+  ]
+},
+{
+  id:'c10t11', num:11,
+  enTitle:'Conclusion: Compliance builds trust and prevents legal penalties',
+  arTitle:'الخلاصة: الامتثال يبني الثقة ويمنع العقوبات القانونية',
+  original:`<p><strong>Chapter 10 Key Takeaways:</strong></p>
+<ol>
+<li>Compliance with regulations like GDPR and HIPAA is critical for database security.</li>
+<li>SQL provides powerful tools for enforcing data privacy.</li>
+<li>Proactive strategies reduce risks and ensure legal compliance.</li>
+</ol>
+<p><strong>Conclusion:</strong> Ensuring database compliance with privacy laws builds trust and prevents legal penalties.</p>`,
+  translation:`<p><strong>أبرز استنتاجات الفصل 10:</strong></p>
+<ol>
+<li>الامتثال للوائح مثل GDPR وHIPAA أمر بالغ الأهمية لأمن قواعد البيانات.</li>
+<li>SQL يوفر أدوات قوية لتطبيق خصوصية البيانات.</li>
+<li>الاستراتيجيات الاستباقية تُقلّل المخاطر وتُضمن الامتثال القانوني.</li>
+</ol>
+<p><strong>الخلاصة:</strong> ضمان امتثال قاعدة البيانات لقوانين الخصوصية يبني الثقة ويمنع العقوبات القانونية.</p>`,
+  explanation:`<p>الاستنتاجات النهائية للفصل 10 تجمع كل المحتوى في ثلاث نقاط جوهرية + خلاصة ختامية:</p>
+<p><b>النقطة الأولى:</b> الامتثال ليس اختيارياً — GDPR وHIPAA وغيرهما تفرض عقوبات ضخمة لعدم الامتثال. أمن قاعدة البيانات يجب أن يتوافق مع هذه اللوائح.</p>
+<p><b>النقطة الثانية:</b> SQL هو الأداة التقنية الرئيسية للتنفيذ — من SELECT وDELETE (GDPR) إلى UPDATE OptOut (CCPA) إلى AES_ENCRYPT وgeneral_log (HIPAA).</p>
+<p><b>النقطة الثالثة:</b> الاستباقية أفضل من التفاعلية — Data Minimization، Breach Response Plans، وAutomated Reporting تُقلّل المخاطر قبل وقوع الانتهاكات.</p>
+<p><b>الخلاصة المحورية (قد تُسأل عنها مباشرةً):</b> <span class="en-term">"Ensuring database compliance with privacy laws builds trust and prevents legal penalties."</span><br>ضمان الامتثال = ثقة + تجنّب عقوبات.</p>`,
+  questions:[
+    {type:'tf', q:'According to Chapter 10\'s key takeaways, proactive compliance strategies are unnecessary since reactive measures are sufficient.<br><span dir="rtl">وفق أبرز استنتاجات الفصل 10، استراتيجيات الامتثال الاستباقي غير ضرورية لأن الإجراءات التفاعلية كافية.</span>',
+    options:['صح (True)','خطأ (False)'],correct:1,
+    why:`❌ <b>خطأ</b> — هذا يتعارض مع استنتاجات الفصل 10 صراحةً. النقطة الثالثة تنص على: "Proactive strategies reduce risks and ensure legal compliance" — الاستراتيجيات الاستباقية هي المفضَّلة لأنها تُقلّل المخاطر قبل وقوعها وتضمن الامتثال القانوني المستمر.`},
+    {type:'essay', q:'Write a comprehensive summary of Chapter 10\'s key takeaways regarding data privacy regulations and database compliance. Include the role of SQL, proactive strategies, and the overall goal of compliance.<br><span dir="rtl">اكتب ملخصاً شاملاً لأبرز استنتاجات الفصل 10 بشأن لوائح خصوصية البيانات والامتثال في قواعد البيانات. اذكر دور SQL والاستراتيجيات الاستباقية والهدف العام من الامتثال.</span>',
+    model:`<p>يُقدّم الفصل 10 رؤية متكاملة حول الامتثال لخصوصية البيانات في قواعد البيانات، ويمكن تلخيص أبرز استنتاجاته في:</p>
+<p><b>1. أهمية الامتثال:</b> الامتثال للوائح مثل GDPR وCCPA وHIPAA ليس اختيارياً، بل هو أمر بالغ الأهمية (Critical) لأمن قواعد البيانات وتجنّب العقوبات المالية الضخمة.</p>
+<p><b>2. دور SQL كأداة تنفيذية:</b> يُوفر SQL أدوات قوية لتطبيق خصوصية البيانات: SELECT للوصول (GDPR)، DELETE للمحو (GDPR)، UPDATE...OptOut لعدم البيع (CCPA)، AES_ENCRYPT للتشفير (HIPAA)، وgeneral_log للتدقيق والمراقبة.</p>
+<p><b>3. الاستراتيجيات الاستباقية:</b> تُقلّل المخاطر وتضمن الامتثال المستمر من خلال: تقليل البيانات (Data Minimization)، وخطط الاستجابة للاختراقات، والتقارير الآلية.</p>
+<p><b>الهدف العام (Overall Goal):</b> "Ensuring database compliance with privacy laws builds trust and prevents legal penalties" — ضمان امتثال قاعدة البيانات لقوانين الخصوصية يبني الثقة بين المؤسسات والعملاء، ويحمي المؤسسة من العقوبات القانونية والمالية المكلفة.</p>`}
+  ]
+}
+];
+
+document.getElementById('ch9-list').innerHTML = ch9Data.map(renderTopic).join('');
+document.getElementById('ch10-list').innerHTML = ch10Data.map(renderTopic).join('');
+</script>
+</body>
+</html>
